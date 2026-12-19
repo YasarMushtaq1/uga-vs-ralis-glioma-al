@@ -1,0 +1,52 @@
+{
+ "idle_baseline": {
+  "samples": 6,
+  "minutes": 1.0,
+  "device_util_pct_mean": 37.5,
+  "device_util_pct_p95": 57.0,
+  "gpu_inuse_mem_mib_mean": 397,
+  "gpu_inuse_mem_mib_max": 691,
+  "proc_rss_mib_max": 0,
+  "proc_cpu_pct_mean": 0.0
+ },
+ "init_start": {
+  "samples": 1058,
+  "minutes": 176.3,
+  "device_util_pct_mean": 64.8,
+  "device_util_pct_p95": 80.0,
+  "gpu_inuse_mem_mib_mean": 2157,
+  "gpu_inuse_mem_mib_max": 3118,
+  "proc_rss_mib_max": 730,
+  "proc_cpu_pct_mean": 74.6
+ },
+ "uga_start": {
+  "samples": 1247,
+  "minutes": 207.8,
+  "device_util_pct_mean": 60.8,
+  "device_util_pct_p95": 77.0,
+  "gpu_inuse_mem_mib_mean": 2160,
+  "gpu_inuse_mem_mib_max": 3195,
+  "proc_rss_mib_max": 1022,
+  "proc_cpu_pct_mean": 81.9
+ },
+ "ralis_start": {
+  "samples": 1170,
+  "minutes": 195.0,
+  "device_util_pct_mean": 61.1,
+  "device_util_pct_p95": 75.0,
+  "gpu_inuse_mem_mib_mean": 2054,
+  "gpu_inuse_mem_mib_max": 2946,
+  "proc_rss_mib_max": 1040,
+  "proc_cpu_pct_mean": 84.5
+ },
+ "finished": {
+  "samples": 1,
+  "minutes": 0.2,
+  "device_util_pct_mean": 85.0,
+  "device_util_pct_p95": 85.0,
+  "gpu_inuse_mem_mib_mean": 13,
+  "gpu_inuse_mem_mib_max": 13,
+  "proc_rss_mib_max": 0,
+  "proc_cpu_pct_mean": 0.0
+ }
+}

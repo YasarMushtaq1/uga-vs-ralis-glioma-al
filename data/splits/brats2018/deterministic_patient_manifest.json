@@ -1,0 +1,19 @@
+{
+  "status": "protocol reproduction, not exact split reproduction",
+  "ordering": "lexicographic by (grade, BraTS subject ID)",
+  "seed": 0,
+  "seed_note": "No random draw; 0 is the recorded convention for deterministic sorting.",
+  "manifest_sha256": "4618591f06e5a99a07bd5308a1e80f4d81eb308b67c563eb2f5750aec9c7fd5d",
+  "counts": {
+    "patients": 285,
+    "HGG": 210,
+    "LGG": 75,
+    "train": 143,
+    "test": 114,
+    "validation": 28,
+    "d_s": 1,
+    "d_t": 3,
+    "d_v": 139,
+    "d_r": 28
+  }
+}

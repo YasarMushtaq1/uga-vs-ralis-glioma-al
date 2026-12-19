@@ -1,0 +1,24 @@
+{
+  "status": "blocked_before_insertion",
+  "reason": "The frozen smoke interaction contains one real region action, but the upstream BraTS RL step uses num_each_iter=16 and dqn_bs=16. ReplayMemory.push creates one replay item per action-group; one action yields memory size 1, and optimize_model_conv returns when len(memory) < BATCH_SIZE. Adding 15 actions or lowering dqn_bs would violate the frozen instructions.",
+  "state_shape": [
+    16,
+    50,
+    231
+  ],
+  "preserved_action": {
+    "group": 0,
+    "action_index": 10,
+    "region": [
+      14,
+      0,
+      48
+    ]
+  },
+  "reward": null,
+  "next_state": null,
+  "done": null,
+  "upstream_required_batch_size": 16,
+  "real_transitions_available": 1,
+  "fabricated_transitions": 0
+}

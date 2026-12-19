@@ -1,0 +1,11 @@
+{
+  "checkpoint_path": "results/ralis/agent_training/policy_last_jaccard_val.pth",
+  "checkpoint_sha256": "962f7d3abc29777f93e4281959cfe5a69207c4beaef8a43814bb1e81a5af7911",
+  "training_episode": 50,
+  "training_checkpoint_next_episode": 50,
+  "selection_rule": "Repository-native evaluation loads policy_<snapshot> with the default snapshot last_jaccard_val.pth from exp_name_toload_rl. This is the final online policy, not the policy selected by peak segmentation validation Dice.",
+  "network_used_for_actions": "online policy network",
+  "action_behavior": "greedy argmax because select_action(..., test=True) bypasses epsilon exploration",
+  "random_exploration": false,
+  "dqn_updates_during_evaluation": false
+}

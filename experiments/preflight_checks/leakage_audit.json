@@ -1,0 +1,15 @@
+{
+  "status": "pass_after_native_16_region_step",
+  "acquisition_patient": "pat_13",
+  "acquisition_role": "d_t",
+  "reward_patient_count": 28,
+  "reward_manifest_sha256": "7a75638d7f9f8fd5cc5be59c194df77e6a62fb50fade1d890ecf683825669f00",
+  "held_out_test_used": false,
+  "d_r_added_to_acquisition_pool": false,
+  "ground_truth_used_before_action": false,
+  "test_metric_used_for_action": false,
+  "reward_source": "28-patient d_r validation partition only",
+  "native_actions_applied": 16,
+  "frozen_manifest_sha256": "4618591f06e5a99a07bd5308a1e80f4d81eb308b67c563eb2f5750aec9c7fd5d",
+  "upstream_checkout_clean": true
+}

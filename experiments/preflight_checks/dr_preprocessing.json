@@ -1,0 +1,502 @@
+[
+  {
+    "pat_id": "pat_257",
+    "subject_id": "Brats18_2013_17_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_258",
+    "subject_id": "Brats18_2013_2_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_259",
+    "subject_id": "Brats18_CBICA_ABE_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_260",
+    "subject_id": "Brats18_CBICA_ANG_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_261",
+    "subject_id": "Brats18_CBICA_APY_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_262",
+    "subject_id": "Brats18_CBICA_AQR_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_263",
+    "subject_id": "Brats18_CBICA_ASE_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_264",
+    "subject_id": "Brats18_CBICA_ATB_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_265",
+    "subject_id": "Brats18_CBICA_AVJ_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_266",
+    "subject_id": "Brats18_CBICA_AXQ_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_267",
+    "subject_id": "Brats18_CBICA_BHB_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_268",
+    "subject_id": "Brats18_TCIA01_203_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_269",
+    "subject_id": "Brats18_TCIA01_425_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_270",
+    "subject_id": "Brats18_TCIA02_171_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_271",
+    "subject_id": "Brats18_TCIA02_309_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_272",
+    "subject_id": "Brats18_TCIA02_430_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_273",
+    "subject_id": "Brats18_TCIA03_133_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_274",
+    "subject_id": "Brats18_TCIA03_498_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_275",
+    "subject_id": "Brats18_TCIA05_396_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_276",
+    "subject_id": "Brats18_TCIA06_603_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_277",
+    "subject_id": "Brats18_TCIA08_280_1",
+    "grade": "HGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_278",
+    "subject_id": "Brats18_2013_28_1",
+    "grade": "LGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_279",
+    "subject_id": "Brats18_TCIA09_402_1",
+    "grade": "LGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_280",
+    "subject_id": "Brats18_TCIA10_175_1",
+    "grade": "LGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_281",
+    "subject_id": "Brats18_TCIA10_325_1",
+    "grade": "LGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_282",
+    "subject_id": "Brats18_TCIA10_442_1",
+    "grade": "LGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_283",
+    "subject_id": "Brats18_TCIA10_644_1",
+    "grade": "LGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2
+    ],
+    "finite": true
+  },
+  {
+    "pat_id": "pat_284",
+    "subject_id": "Brats18_TCIA13_623_1",
+    "grade": "LGG",
+    "shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "labels": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "finite": true
+  }
+]

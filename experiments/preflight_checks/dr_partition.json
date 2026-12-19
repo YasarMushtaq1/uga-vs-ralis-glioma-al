@@ -1,0 +1,240 @@
+{
+  "status": "protocol reproduction, not exact historical split reproduction",
+  "count": 28,
+  "patients": [
+    {
+      "pat_id": "pat_257",
+      "source_index": "5",
+      "subject_id": "Brats18_2013_17_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_258",
+      "source_index": "15",
+      "subject_id": "Brats18_2013_2_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_259",
+      "source_index": "25",
+      "subject_id": "Brats18_CBICA_ABE_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_260",
+      "source_index": "35",
+      "subject_id": "Brats18_CBICA_ANG_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_261",
+      "source_index": "45",
+      "subject_id": "Brats18_CBICA_APY_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_262",
+      "source_index": "55",
+      "subject_id": "Brats18_CBICA_AQR_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_263",
+      "source_index": "65",
+      "subject_id": "Brats18_CBICA_ASE_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_264",
+      "source_index": "75",
+      "subject_id": "Brats18_CBICA_ATB_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_265",
+      "source_index": "85",
+      "subject_id": "Brats18_CBICA_AVJ_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_266",
+      "source_index": "95",
+      "subject_id": "Brats18_CBICA_AXQ_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_267",
+      "source_index": "105",
+      "subject_id": "Brats18_CBICA_BHB_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_268",
+      "source_index": "115",
+      "subject_id": "Brats18_TCIA01_203_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_269",
+      "source_index": "125",
+      "subject_id": "Brats18_TCIA01_425_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_270",
+      "source_index": "135",
+      "subject_id": "Brats18_TCIA02_171_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_271",
+      "source_index": "145",
+      "subject_id": "Brats18_TCIA02_309_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_272",
+      "source_index": "155",
+      "subject_id": "Brats18_TCIA02_430_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_273",
+      "source_index": "165",
+      "subject_id": "Brats18_TCIA03_133_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_274",
+      "source_index": "175",
+      "subject_id": "Brats18_TCIA03_498_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_275",
+      "source_index": "185",
+      "subject_id": "Brats18_TCIA05_396_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_276",
+      "source_index": "195",
+      "subject_id": "Brats18_TCIA06_603_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_277",
+      "source_index": "205",
+      "subject_id": "Brats18_TCIA08_280_1",
+      "grade": "HGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_278",
+      "source_index": "215",
+      "subject_id": "Brats18_2013_28_1",
+      "grade": "LGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_279",
+      "source_index": "225",
+      "subject_id": "Brats18_TCIA09_402_1",
+      "grade": "LGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_280",
+      "source_index": "235",
+      "subject_id": "Brats18_TCIA10_175_1",
+      "grade": "LGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_281",
+      "source_index": "245",
+      "subject_id": "Brats18_TCIA10_325_1",
+      "grade": "LGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_282",
+      "source_index": "255",
+      "subject_id": "Brats18_TCIA10_442_1",
+      "grade": "LGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_283",
+      "source_index": "265",
+      "subject_id": "Brats18_TCIA10_644_1",
+      "grade": "LGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    },
+    {
+      "pat_id": "pat_284",
+      "source_index": "275",
+      "subject_id": "Brats18_TCIA13_623_1",
+      "grade": "LGG",
+      "primary_split": "validation",
+      "ralmis_role": "d_r"
+    }
+  ],
+  "canonical_rows_sha256": "7a75638d7f9f8fd5cc5be59c194df77e6a62fb50fade1d890ecf683825669f00",
+  "full_frozen_manifest_sha256": "4618591f06e5a99a07bd5308a1e80f4d81eb308b67c563eb2f5750aec9c7fd5d",
+  "source_split": "deterministic primary validation partition",
+  "role": "d_r reward/validation set",
+  "disjoint_from_acquisition_roles": [
+    "d_t",
+    "d_s"
+  ],
+  "disjoint_from_held_out_test": true,
+  "labels_used": "yes, by segmentation validation after region acquisition/training"
+}

@@ -1,0 +1,33 @@
+{
+  "status": "frozen_before_evaluation",
+  "seed": 20,
+  "acquisition_partition": "d_v",
+  "reward_validation_partition": "d_r / processed validation split",
+  "held_out_test_partition": "processed test split",
+  "full_manifest_sha256": "4618591f06e5a99a07bd5308a1e80f4d81eb308b67c563eb2f5750aec9c7fd5d",
+  "d_r_canonical_rows_sha256": "7a75638d7f9f8fd5cc5be59c194df77e6a62fb50fade1d890ecf683825669f00",
+  "upstream_commit": "a0b065989a57b6a973b4eaa37eb6c739e8eb3209",
+  "upstream_checkout_modified": false,
+  "segmentation_initialization": {
+    "rule": "repository-native frozen supervised d_t initializer",
+    "checkpoint": "results/pretraining/2021-11-03-supervised-brats18_DT3_stdAug_ImageNetBackbone_lr_0.01_234/best_jaccard_val.pth",
+    "checkpoint_sha256": "384d332b0928ad5d315c69d790d8e751554365fc0f768896858c84413718da05"
+  },
+  "segmentation_optimizer": "SGD",
+  "learning_rate": 0.01,
+  "momentum": 0.95,
+  "weight_decay": 0.0001,
+  "epochs_per_interaction": 49,
+  "final_convergence_epochs_max": 1000,
+  "early_stopping_patience": 40,
+  "train_batch_size": 8,
+  "validation_batch_size": 2,
+  "initial_labeled_regions": 0,
+  "regions_per_interaction": 64,
+  "candidate_pool_per_group": 100,
+  "interactions": 556,
+  "final_labeled_regions": 35584,
+  "annotation_fraction": 1.0,
+  "schedule_source": "third_party/ralmis_upstream/scripts/exp2b_brats18_test_ralis.sh and configs/protocol.json",
+  "schedule_note": "Native evaluation differs from agent training's 16-region/96-interaction episode. The exact 1536-region comparison is evaluation interaction 24 versus UGA round 24."
+}

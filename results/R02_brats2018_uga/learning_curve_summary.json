@@ -1,0 +1,48 @@
+{
+  "curve_metric": "validation mean Dice",
+  "curve_points_including_round_0": 557,
+  "native_uga_evaluation_points": 556,
+  "aulc_trapezoidal": 0.7445922128750079,
+  "best_native_round": {
+    "round": 467,
+    "labeled_regions": 29888,
+    "unlabeled_regions": 5696,
+    "annotation_fraction": 0.8399280575539568,
+    "validation_dice": 0.8129899254928151,
+    "test_dice_if_repository_logged_it": "",
+    "background_dice": 0.9975694128018234,
+    "class1_dice": 0.6793730501189461,
+    "class2_dice": 0.774387988636937,
+    "class3_dice": 0.8006292504135537,
+    "patientwise_3d_dice_if_available": "",
+    "WT_dice_if_available": "",
+    "runtime": ""
+  },
+  "first_threshold_crossings": {
+    "0.65": {
+      "round": 39,
+      "labeled_regions": 2496,
+      "annotation_fraction": 0.07014388489208633,
+      "validation_dice": 0.663918315852735
+    },
+    "0.7": {
+      "round": 108,
+      "labeled_regions": 6912,
+      "annotation_fraction": 0.19424460431654678,
+      "validation_dice": 0.7059993342500523
+    },
+    "0.75": {
+      "round": 162,
+      "labeled_regions": 10368,
+      "annotation_fraction": 0.29136690647482016,
+      "validation_dice": 0.7529006724954019
+    },
+    "0.8": {
+      "round": 294,
+      "labeled_regions": 18816,
+      "annotation_fraction": 0.5287769784172662,
+      "validation_dice": 0.8010898825272665
+    }
+  },
+  "note": "The repository did not evaluate the held-out test set per acquisition round."
+}

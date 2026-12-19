@@ -1,0 +1,8 @@
+{
+  "ralis_state_seconds": 1.9498354949901113,
+  "dqn_forward_seconds": 0.031123884007683955,
+  "peak_vram_mb": 269.22705078125,
+  "segmentation_step_seconds": 0.20865575900825206,
+  "uga_3_slices_seconds": 0.05721604800783098,
+  "combined_peak_vram_mb": 351.92041015625
+}

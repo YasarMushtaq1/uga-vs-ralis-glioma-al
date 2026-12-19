@@ -1,0 +1,11 @@
+{
+  "validation_loss": 0.032763,
+  "accuracy": 0.990804,
+  "overall_dice": 0.755195,
+  "background_dice": 0.996719,
+  "class_1_dice": 0.587141,
+  "class_2_dice": 0.680347,
+  "class_3_dice": 0.756574,
+  "selection_rule": "native final_test() reloads best_jaccard_val.pth selected by validation",
+  "test_runs": 1
+}

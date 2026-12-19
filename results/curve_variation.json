@@ -1,0 +1,70 @@
+{
+  "brats2018_uga": {
+    "initializer_validation_dice": 0.6029,
+    "low_label_64_1536": {
+      "points": 24,
+      "mean_abs_round_change": 0.0419,
+      "max_abs_round_change": 0.1122,
+      "drops_over_0.05": 4
+    },
+    "full_range": {
+      "points": 556,
+      "mean_abs_round_change": 0.0129,
+      "max_abs_round_change": 0.1122,
+      "drops_over_0.05": 10
+    },
+    "first_regions_at_or_above_initializer": 1344,
+    "last_regions_below_initializer": 4992
+  },
+  "brats2018_ralis": {
+    "initializer_validation_dice": 0.6029,
+    "low_label_64_1536": {
+      "points": 24,
+      "mean_abs_round_change": 0.0287,
+      "max_abs_round_change": 0.098,
+      "drops_over_0.05": 1
+    },
+    "full_range": {
+      "points": 556,
+      "mean_abs_round_change": 0.0497,
+      "max_abs_round_change": 0.2304,
+      "drops_over_0.05": 116
+    },
+    "first_regions_at_or_above_initializer": 8704,
+    "last_regions_below_initializer": 28416
+  },
+  "africa_uga": {
+    "initializer_validation_dice": 0.6498,
+    "low_label_64_1536": {
+      "points": 24,
+      "mean_abs_round_change": 0.045,
+      "max_abs_round_change": 0.1342,
+      "drops_over_0.05": 3
+    },
+    "full_range": {
+      "points": 24,
+      "mean_abs_round_change": 0.045,
+      "max_abs_round_change": 0.1342,
+      "drops_over_0.05": 3
+    },
+    "first_regions_at_or_above_initializer": 1408,
+    "last_regions_below_initializer": 1344
+  },
+  "africa_ralis": {
+    "initializer_validation_dice": 0.6498,
+    "low_label_64_1536": {
+      "points": 24,
+      "mean_abs_round_change": 0.0467,
+      "max_abs_round_change": 0.1431,
+      "drops_over_0.05": 2
+    },
+    "full_range": {
+      "points": 24,
+      "mean_abs_round_change": 0.0467,
+      "max_abs_round_change": 0.1431,
+      "drops_over_0.05": 2
+    },
+    "first_regions_at_or_above_initializer": null,
+    "last_regions_below_initializer": 1536
+  }
+}

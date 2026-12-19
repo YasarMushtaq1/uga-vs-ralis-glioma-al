@@ -1,0 +1,38 @@
+--- a/models/model_utils.py
++++ b/models/model_utils.py
+@@ -229,7 +229,7 @@
+                     print("Check number of classes of trained segmentation model")
+ 
+                 net_type = FPN50_bayesian if al_algorithm == 'bald' else FPN50
+-                net = net_type(num_classes=n_cl).cuda()
++                pass  # FIX: load into the caller's network (upstream rebound `net` locally, so the weights were discarded)
+                 #print("net before seg loading net.layer1: ", net.layer1.weight)
+                 net.load_state_dict(net_dict)
+                 #print("net after seg loading net.layer1: ", net.layer1.weight)
+@@ -246,7 +246,7 @@
+                     n_cl = n_cl_brats18
+                 else:
+                     print("Define the correct number of output nodes!")
+-                net.classifier = torch.nn.Conv2d(in_channels=512, out_channels=n_cl, kernel_size=3, stride=1, padding=1)
++                pass  # FIX: same dataset and classes, keep the initializer's trained classifier
+                 #net.load_state_dict(net_dict)
+                 net.cuda()
+ 
+@@ -294,7 +294,7 @@
+                     print("Check number of classes of trained segmentation model")
+ 
+                 net_type = FPN50_bayesian if al_algorithm == 'bald' else FPN50
+-                net = net_type(num_classes=n_cl).cuda()
++                pass  # FIX: load into the caller's network (upstream rebound `net` locally, so the weights were discarded)
+                 net.load_state_dict(net_dict)
+ 
+                 #re-initialise last layer to new number of classes in dataset
+@@ -310,7 +310,7 @@
+                     n_cl = 19
+                 else:
+                     print("Define the correct number of output nodes!")
+-                net.classifier = torch.nn.Conv2d(in_channels=512, out_channels=n_cl, kernel_size=3, stride=1, padding=1)
++                pass  # FIX: same dataset and classes, keep the initializer's trained classifier
+ 
+                 # change hard-coded
+                 # n_cl = 11 

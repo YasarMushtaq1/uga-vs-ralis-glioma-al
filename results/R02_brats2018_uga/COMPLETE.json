@@ -1,0 +1,28 @@
+{
+  "status": "UGA RUN_01 COMPLETE",
+  "acquisition_rounds": 556,
+  "regions_per_round": 64,
+  "labeled_regions": 35584,
+  "remaining_budget_regions": 0,
+  "duplicate_acquisitions": 0,
+  "validation_aulc": 0.7445922128750079,
+  "best_validation_dice": 0.8129899254928151,
+  "final_test_dice": 0.799805,
+  "initial_supervised_test_dice": 0.61096,
+  "absolute_test_dice_improvement": 0.188845,
+  "relative_test_dice_improvement_percent": 30.909552179,
+  "foreground_class_absolute_improvements": {
+    "class_1": 0.48189186,
+    "class_2": 0.13422671,
+    "class_3": 0.13728661
+  },
+  "approximate_total_runtime_seconds": 67932,
+  "approximate_total_runtime": "18:52:12",
+  "leakage_status": "passed",
+  "best_checkpoint_sha256": "440f7019019096785c85fa09fe6166e41a814fc256ca527e42f52974e002f4a8",
+  "last_checkpoint_sha256": "ec253e453c48a1f55c12c2b5703317a7a898cc23e22fd19e16bb5c50efa5c31e",
+  "acquisition_history_sha256": "579441096fd62d9378e2e10ca5c924d008c9ce100403ea5225eca08635ddea6a",
+  "learning_curve_sha256": "4b4888c29d0d5738de3baac7b3d4f2537d97c188ca610a4ef6e5157297788d22",
+  "upstream_checkout_status": "clean",
+  "ralis_started": false
+}

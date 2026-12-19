@@ -1,0 +1,38 @@
+paper_location,reported_value,source_value,run_ids,source_file
+Abstract; Table VI; Sec. Matched,UGA val Dice @1536 = 0.509,0.508927,R02_brats2018_uga,results/comparison/brats2018_uga_vs_ralis_1536.csv
+Abstract; Table VI; Sec. Matched,RALIS val Dice @1536 = 0.376,0.376181,R04_brats2018_ralis_eval,results/comparison/brats2018_uga_vs_ralis_1536.csv
+Abstract; Table VI,Matched AULC UGA 0.549 / RALIS 0.366,0.548788 / 0.365858,R02_brats2018_uga; R04_brats2018_ralis_eval,results/R04_brats2018_ralis_eval/COMPLETE.json
+Abstract; Table VI; Table VII; Sec. Full-Budget,Test Dice UGA 0.800 (0.7998),0.799805,R02_brats2018_uga,results/R02_brats2018_uga/test_results.txt
+Abstract; Table VI; Table VII; Sec. Full-Budget,Test Dice RALIS 0.755 (0.7552),0.755195,R04_brats2018_ralis_eval,results/R04_brats2018_ralis_eval/test_results.txt
+Table VII,"Per-class test Dice (initializer, RALIS, UGA)",see test_results.txt of each run,R01_brats2018_init; R02_brats2018_uga; R04_brats2018_ralis_eval,results/*/test_results.txt
+Abstract; Table V; Table VI; Sec. Cost,Runtime UGA 18.87 h / RALIS 24.39 h,67932 s / 87817 s,R02_brats2018_uga; R04_brats2018_ralis_eval,results/*/COMPLETE.json
+Sec. Learning Curves; Fig. 5,UGA best val Dice 0.8130 @ round 467; AULC 0.745,0.812990 @ 467; 0.744592,R02_brats2018_uga,results/R02_brats2018_uga/learning_curve_summary.json
+Sec. Learning Curves; Fig. 5,RALIS peak 0.7820 @ 489; final 0.6926,0.781960 @ 489; 0.692584,R04_brats2018_ralis_eval,results/R04_brats2018_ralis_eval/COMPLETE.json
+Fig. 5,Validation Dice curves,learning_curve.csv of both runs,R02_brats2018_uga; R04_brats2018_ralis_eval,results/R02_brats2018_uga/learning_curve.csv; results/R04_brats2018_ralis_eval/learning_curve.csv; regenerate with src/figures/make_brats2018_figures.py
+Sec. Training Configuration,"Initializer stop 200, best val 0.6029 @ 159, test 0.6110","200, 0.602923 @ 159, 0.610965",R01_brats2018_init,experiments/R01_brats2018_init/train_log.tsv; results/R01_brats2018_init/test_results.txt
+Table V; Fig. 4; Sec. Hardware,"RALIS GPU peak/mean 1,997/1,482 MiB; util 8.7%; max 46 C; 17,470 samples","{'samples': 17470, 'peak_memory_mib': 1997, 'mean_memory_mib': 1482, 'mean_utilization_percent': 8.7, 'max_temperature_c': 46}",R04_brats2018_ralis_eval,results/R04_brats2018_ralis_eval/gpu_monitor.csv; Fig. 4 data: src/figures/make_brats2018_figures.py -> gpu_usage.dat
+Sec. Cost,"35,584 unique regions, zero duplicates, zero leakage","UGA dup 0, RALIS dup 0, leakage passed",R02_brats2018_uga; R04_brats2018_ralis_eval,results/*/COMPLETE.json; results/R02_brats2018_uga/leakage_audit.json
+Table III; Fig. 3,Patient split 139/3/1/28/114,deterministic manifest,"(data split, no run)",data/splits/brats2018/deterministic_patient_manifest.csv
+Fig. 8,Qualitative masks,figure asset,R02_brats2018_uga; R04_brats2018_ralis_eval,figures/qualitative_masks.jpg
+Table VIII; Fig. 9,Ma et al. random/full-supervision Dice,"external, published values","(external, not reproduced)",paper/csci592_course/references.bib (ma2024breaking)
+Abstract; Table IX; Sec. BraTS-Africa; Fig. 11b,Africa test Dice UGA 0.584 / RALIS 0.467 / init 0.589,0.583692 / 0.466535 / 0.589226,R05; R06; R07,results/R0[5-7]_*/test_results.txt
+Table IX; Fig. 11c,Africa per-class test Dice,see test_results.txt of each run,R05; R06; R07,results/R0[5-7]_*/test_results.txt
+Table IX; Fig. 11a-b,Africa val Dice@1536 UGA 0.665 / RALIS 0.451; best 0.665 / 0.555,0.664776 / 0.451131; 0.664776 / 0.555295,R06; R07,results/comparison/brats_africa_uga_vs_ralis_1536.csv
+Table IX; Fig. 11b,"Africa AULC 64-1,536 UGA 0.563 / RALIS 0.408",0.563110 / 0.407736,R06; R07,results/comparison/brats_africa_uga_vs_ralis_1536.csv
+Sec. BraTS-Africa Runs; Table IX; Fig. 11d,"Africa initializer best val 0.650 @ 50, stop 91; wall clock 1.6 / 3.1 / 4.3 h","0.649778 @ 50, stop 91",R05; R06; R07,experiments/R05_africa_init/train_log.tsv; experiments/timelines/brats_africa_seed1.log
+Table II; Table III; Sec. Datasets,BraTS-Africa split 1/3/44/9/38 (95 gliomas),split_summary.json,"(data split, no run)",data/splits/brats_africa/split_summary.json
+Sec. Analysis Protocol; Sec. Learning Curves; Sec. Matched; Sec. Full-Budget; Discussion,"Round-to-round change BraTS2018: UGA 0.013 / RALIS 0.050 (full), 0.04 / 0.03 (64-1,536); drops >0.05: 10 / 116",see curve_variation.json,R02_brats2018_uga; R04_brats2018_ralis_eval,results/curve_variation.json (src/analysis/curve_variation.py)
+Sec. Learning Curves; Fig. 5; Discussion,"Initializer crossings BraTS2018: UGA 1,344 / ~5,000; RALIS 8,704 / ~28,400",see curve_variation.json,R01; R02; R04,results/curve_variation.json
+Sec. External Validation; Fig. 11a; Discussion,"BraTS-Africa round-to-round change UGA 0.045 / RALIS 0.047; UGA above initializer from 1,408 regions; RALIS never",see curve_variation.json,R05; R06; R07,results/curve_variation.json
+Fig. 5,"Regenerated figure with initializer and 1,536 lines",figure asset,R01; R02; R04,src/figures/make_brats2018_figures.py -> figures/validation_dice_uga_vs_ralis.png
+Sec. Analysis Protocol; Sec. External Validation; Table IX; Discussion,"BraTS-Africa 95% CI: init 0.526-0.651, RALIS 0.430-0.505, UGA 0.546-0.622; UGA-RALIS 0.079-0.152; UGA-init -0.050-0.046",Initializer 0.526-0.651; RALIS 0.430-0.505; UGA 0.546-0.622; UGA-RALIS 0.079-0.152; UGA-Initializer -0.050-0.046,R05; R06; R07,results/brats_africa_eval/seed1/test_eval.json (src/figures/make_africa_masks_and_ci.py)
+Sec. External Validation; Fig. 12,"BraTS-Africa qualitative masks (4 test patients, largest-tumor slice)","{'pat_1': {'subject_id': 'BraTS-SSA-00007-000', 'slice': 87}, 'pat_31': {'subject_id': 'BraTS-SSA-00096-000', 'slice': 68}, 'pat_63': {'subject_id': 'BraTS-SSA-00150-000', 'slice': 77}, 'pat_93': {'subject_id': 'BraTS-SSA-00228-000', 'slice': 77}}",R05; R06; R07,figures/africa_qualitative_masks.png; results/brats_africa_eval/seed1/test_eval.json
+(check),Recomputed pooled test Dice equals reported test Dice,Initializer 0.589226 vs 0.589226; RALIS 0.466535 vs 0.466535; UGA 0.583692 vs 0.583692,R05; R06; R07,results/brats_africa_eval/seed1/test_eval.json
+Table IX; Sec. VII-G,"seed 2 UGA test Dice = 0.640 [0.607, 0.668]",0.640188,R09_africa_uga_s2,results/brats_africa_eval/two_seeds/seed_eval.json
+Table IX; Sec. VII-G,"seed 2 RALIS test Dice = 0.497 [0.459, 0.534]",0.497286,R10_africa_ralis_s2,results/brats_africa_eval/two_seeds/seed_eval.json
+Table IX; Sec. VII-G,"seed 2 initializer test Dice = 0.612 [0.548, 0.672]",0.611585,R08_africa_init_s2,results/brats_africa_eval/two_seeds/seed_eval.json
+Abstract; Table IX; Conclusion,"two seeds mean test Dice UGA 0.612, RALIS 0.482",0.611940; 0.481910,"R06,R07,R09,R10",results/brats_africa_eval/two_seeds/seed_eval.json
+Abstract; Sec. VII-G; Fig. 11d,"two seeds UGA-RALIS = 0.130 [0.110, 0.147]",0.130030,"R06,R07,R09,R10",results/brats_africa_eval/two_seeds/seed_eval.json
+Abstract; Sec. VII-G; Fig. 11d,"two seeds UGA-initializer = +0.012 [-0.037, 0.064]",0.011535,"R05,R06,R08,R09",results/brats_africa_eval/two_seeds/seed_eval.json
+Table IX; Fig. 11a,"seed 2 val Dice@1536 UGA 0.692, RALIS 0.393; AULC 0.574, 0.403",0.691545; 0.393066; 0.573744; 0.402607,"R09,R10",results/R09_africa_uga_s2/learning_curve_raw.csv; results/R10_africa_ralis_s2/learning_curve_raw.csv
+Sec. VII-G Cost; Table IX,seed 2 awake hours init/UGA/RALIS 2.9/3.5/3.3 (3.25 rounded up),2.94; 3.46; 3.25,"R08,R09,R10",results/brats_africa_eval/two_seeds/gpu_summary.json

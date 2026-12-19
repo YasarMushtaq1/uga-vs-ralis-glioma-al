@@ -1,0 +1,197 @@
+{
+  "count": 16,
+  "actions": [
+    {
+      "group": 0,
+      "action_index": 10,
+      "slice_region": [
+        14,
+        0,
+        48
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    },
+    {
+      "group": 1,
+      "action_index": 40,
+      "slice_region": [
+        13,
+        120,
+        0
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    },
+    {
+      "group": 2,
+      "action_index": 25,
+      "slice_region": [
+        22,
+        120,
+        0
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    },
+    {
+      "group": 3,
+      "action_index": 11,
+      "slice_region": [
+        11,
+        120,
+        0
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    },
+    {
+      "group": 4,
+      "action_index": 32,
+      "slice_region": [
+        47,
+        120,
+        0
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    },
+    {
+      "group": 5,
+      "action_index": 38,
+      "slice_region": [
+        40,
+        120,
+        0
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    },
+    {
+      "group": 6,
+      "action_index": 44,
+      "slice_region": [
+        17,
+        120,
+        0
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    },
+    {
+      "group": 7,
+      "action_index": 31,
+      "slice_region": [
+        0,
+        0,
+        48
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    },
+    {
+      "group": 8,
+      "action_index": 37,
+      "slice_region": [
+        25,
+        120,
+        96
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    },
+    {
+      "group": 9,
+      "action_index": 30,
+      "slice_region": [
+        25,
+        120,
+        0
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    },
+    {
+      "group": 10,
+      "action_index": 23,
+      "slice_region": [
+        34,
+        120,
+        0
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    },
+    {
+      "group": 11,
+      "action_index": 24,
+      "slice_region": [
+        24,
+        120,
+        0
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    },
+    {
+      "group": 12,
+      "action_index": 5,
+      "slice_region": [
+        18,
+        120,
+        0
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    },
+    {
+      "group": 13,
+      "action_index": 43,
+      "slice_region": [
+        26,
+        120,
+        0
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    },
+    {
+      "group": 14,
+      "action_index": 3,
+      "slice_region": [
+        20,
+        120,
+        0
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    },
+    {
+      "group": 15,
+      "action_index": 40,
+      "slice_region": [
+        2,
+        120,
+        0
+      ],
+      "patient": "pat_13",
+      "q_value": null,
+      "unlabeled_before": true
+    }
+  ]
+}

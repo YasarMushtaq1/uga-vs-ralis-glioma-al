@@ -1,0 +1,29 @@
+{
+  "status": "complete",
+  "evaluation_policy": "single native repository held-out test evaluation after final convergence",
+  "checkpoint_selection_metric": "validation mean Dice",
+  "selected_checkpoint": "best_jaccard_val.pth",
+  "selected_checkpoint_sha256": "440f7019019096785c85fa09fe6166e41a814fc256ca527e42f52974e002f4a8",
+  "checkpoint_actually_evaluated": "in-memory final-convergence model after epoch 40",
+  "best_checkpoint_reloaded_before_test": false,
+  "best_validation_round": 467,
+  "best_validation_local_epoch": 48,
+  "best_validation_dice": 0.8129899254928151,
+  "final_convergence_last_executed_epoch": 40,
+  "final_convergence_last_logged_epoch": 39,
+  "early_stopping_reason": "validation mean Dice did not exceed the existing best within patience 40",
+  "test_loss": 0.028270,
+  "test_accuracy": 0.992728,
+  "test_mean_dice": 0.799805,
+  "test_per_class_dice": {
+    "background": 0.997829,
+    "class_1": 0.657248,
+    "class_2": 0.753191,
+    "class_3": 0.790953
+  },
+  "patientwise_3d_dice": null,
+  "WT_dice": null,
+  "source_artifact": "test_results.txt",
+  "source_artifact_sha256": "b39902f967c29a19559f09722e99b51667d35cc88c4be5c852ca8640e4d35a43",
+  "test_used_for_selection_or_tuning": false
+}

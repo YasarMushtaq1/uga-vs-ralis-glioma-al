@@ -1,0 +1,38 @@
+{
+  "patient_id": "pat_13",
+  "slice_id": "pat_13_slice_80",
+  "input_shape": [
+    1,
+    4,
+    160,
+    192
+  ],
+  "target_shape": [
+    1,
+    160,
+    192
+  ],
+  "logit_shape": [
+    1,
+    4,
+    160,
+    192
+  ],
+  "probability_shape": [
+    1,
+    4,
+    160,
+    192
+  ],
+  "prediction_shape": [
+    1,
+    160,
+    192
+  ],
+  "loss": 1.365788221359253,
+  "probability_min": 0.19280971586704254,
+  "probability_max": 0.31676554679870605,
+  "finite": true,
+  "forward_backward_optimizer_seconds": 0.20865575900825206,
+  "peak_vram_mb": 265.5810546875
+}

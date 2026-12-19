@@ -1,0 +1,12 @@
+paper_location,reported_value,source_value,run_ids,source_file
+Abstract; Table III,"Africa test Dice mean: initializer 0.600, UGA 0.650, RALIS 0.453",0.6004/0.6498/0.4526,"R05,R08,R11-R14",results/brats_africa_eval/fair_rerun/seed_eval.json (estimates mean/*)
+Abstract; Table III; Fig. 6,"UGA - RALIS mean +0.197 [0.161, 0.231]","0.1972 [0.1611, 0.2305]",R11-R14,results/brats_africa_eval/fair_rerun/seed_eval.json (mean/UGA-RALIS)
+Abstract; Table III; Fig. 6,"UGA - initializer mean +0.049 [0.007, 0.097]","0.0494 [0.0071, 0.0967]","R05,R08,R11,R13",results/brats_africa_eval/fair_rerun/seed_eval.json (mean/UGA-Initializer)
+Table III; Fig. 6,"Test Dice seed 1: RALIS 0.425, UGA 0.642; seed 2: RALIS 0.480, UGA 0.657",see file,R11-R14,"results/R1{1,2,3,4}_*/test_results.txt"
+Fig. 6,"UGA - RALIS seed 1 +0.218 [0.179, 0.252]; seed 2 +0.177 [0.125, 0.221]",see file,R11-R14,results/brats_africa_eval/fair_rerun/seed_eval.json
+Fig. 6,"UGA - initializer seed 1 +0.053 [0.010, 0.104]; seed 2 +0.046 [0.000, 0.096]",see file,"R05,R08,R11,R13",results/brats_africa_eval/fair_rerun/seed_eval.json
+Fig. 5,"Per-class Dice (initializer, RALIS, UGA), both seeds",see file,"R05,R08,R11-R14",results/brats_africa_eval/fair_rerun/seed_eval.json (per_class)
+Fig. 2; Table III,"Africa validation Dice at 1,536: RALIS 0.474, UGA 0.657 (mean of seeds); AULC 64-1,536: 0.425 vs 0.601",computed from learning_curve_raw.csv (validation_dice column),R11-R14,"results/R1{1,2,3,4}_*/learning_curve_raw.csv"
+Fig. 2,UGA above RALIS in all 24 rounds of both seeds; first RALIS round tumor-class Dice <= 0.06,computed,R11-R14,"results/R1{1,2,3,4}_*/learning_curve_raw.csv (class_*_dice)"
+Fig. 4b,"Fixed-run masks, seed 1",figure,"R05,R11,R12",figures/africa_qualitative_masks.png; src/figures/make_africa_masks_fair.py
+Sec. IV-B,Initializer loading verified: 192 of 192 tensors match after the fix (0 of 190 before),see README,-,src/patches/ralmis_fix_initializer_loading.patch

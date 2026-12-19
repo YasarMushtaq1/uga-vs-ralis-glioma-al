@@ -1,0 +1,6 @@
+2026-11-27 03:10:45 START supervised initialization
+2026-11-27 04:47:03 END supervised initialization
+2026-11-27 04:47:03 START UGA (1,536 regions)
+2026-11-27 07:54:54 END UGA -- pipeline complete
+2026-11-27 18:24:49 START RALIS (1,536 regions, frozen BraTS2018 policy)
+2026-11-27 22:40:40 END RALIS

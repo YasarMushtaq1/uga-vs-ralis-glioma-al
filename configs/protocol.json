@@ -1,0 +1,27 @@
+{
+  "status": "frozen_before_full_training",
+  "dataset": "BraTS2018 training cohort, deterministic protocol reproduction",
+  "patients": {"total": 285, "HGG": 210, "LGG": 75},
+  "manifest": "data/manifests/deterministic_patient_manifest.csv",
+  "manifest_sha256": "4618591f06e5a99a07bd5308a1e80f4d81eb308b67c563eb2f5750aec9c7fd5d",
+  "partitions": {
+    "primary_train": 143,
+    "held_out_test": 114,
+    "d_r_validation_reward": 28,
+    "d_s_state": 1,
+    "d_t_agent_acquisition": 3,
+    "d_v_evaluation_acquisition": 139
+  },
+  "modalities": ["T1", "T1ce", "T2", "FLAIR"],
+  "volume_shape": [160, 192, 160, 4],
+  "model_input": "2D axial four-modality slices; 128x128 region-centered training crops",
+  "segmentation_model": "2D FPN with ImageNet-pretrained ResNet-50 backbone, four classes",
+  "segmentation_optimizer": {"name": "SGD", "lr": 0.01, "momentum": 0.95, "weight_decay": 0.0001},
+  "supervised_initialization": {"epochs_max": 1500, "patience": 40, "batch_size": 8, "validation_batch_size": 2, "seed": 234},
+  "acquisition_unit": "non-overlapping 40x48 pixel region in one axial slice",
+  "uga": {"mc_passes": 20, "increment_regions": 64, "pool_per_group": 100, "final_budget_regions": 35584, "rounds": 556, "epochs_per_round": 49, "patience": 40, "seed_run_01": 20},
+  "ralis_agent": {"episodes": 50, "training_budget_regions_per_episode": 1536, "increment_regions": 16, "steps_per_episode": 96, "pool_per_group": 50, "replay_capacity": 600, "dqn_batch_size": 16, "dqn_lr": 0.001, "dqn_gamma": 0.999, "dqn_epochs_argument": 9, "target_hard_copy_every_episodes": 5, "segmentation_epochs_per_step": 50, "seed": 55},
+  "ralis_evaluation": {"increment_regions": 64, "pool_per_group": 100, "final_budget_regions": 35584, "rounds": 556, "epochs_per_round": 49, "seed_run_01": 20},
+  "reward": "100 * (vl_iu_current - past_val_iu); past_val_iu=0.0 at episode start; d_r only",
+  "test_policy": "held-out test never affects action, reward, checkpoint selection, compatibility, or method selection"
+}

@@ -1,0 +1,34 @@
+{
+  "status": "ready",
+  "conclusion": "READY FOR FULL UGA + LOCAL RALIS TRAINING",
+  "native_actions_applied": 16,
+  "regions": {
+    "labeled_before": 0,
+    "labeled_after": 16,
+    "unlabeled_before": 2560,
+    "unlabeled_after": 2544
+  },
+  "reward": {
+    "vl_iu_current": 0.25105463660543464,
+    "past_val_iu": 0.0,
+    "value": 25.105463660543464,
+    "d_r_patients": 28
+  },
+  "replay": {
+    "size": 16,
+    "genuine_transitions": 16,
+    "batch_size": 16
+  },
+  "dqn": {
+    "upstream_loss": 28.22905,
+    "parameters_changed": true,
+    "target_network_updated": false
+  },
+  "runtime_seconds": {
+    "segmentation_50_epochs_and_dr_validation": 17.954149391007377,
+    "one_dqn_update": 0.07091310800751671
+  },
+  "peak_vram_mb": 1018.4423828125,
+  "leakage": false,
+  "upstream_checkout_clean": true
+}

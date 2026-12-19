@@ -1,0 +1,36 @@
+{
+  "patient_id": "pat_13",
+  "subject_id": "Brats18_CBICA_ABM_1",
+  "slice_pool": "pat_13_slice_0..49",
+  "input_image_shape": [
+    4,
+    160,
+    192
+  ],
+  "prediction_shape": [
+    1,
+    160,
+    192
+  ],
+  "uncertainty_shape": [
+    1,
+    160,
+    192
+  ],
+  "pool_state_shape": [
+    16,
+    50,
+    231
+  ],
+  "subset_state_shape": [
+    2560,
+    167
+  ],
+  "pool_min": 0.0,
+  "pool_max": 1920.0,
+  "pool_mean": 7.7793707847595215,
+  "pool_std": 99.59042358398438,
+  "finite": true,
+  "dtype": "torch.float32",
+  "device_after_construction": "cuda:0"
+}

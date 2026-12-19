@@ -1,0 +1,22 @@
+{
+  "acquisition_unit": "one non-overlapping 40x48 pixel region in one axial 2D slice",
+  "patient_id": "pat_13",
+  "selected_slice_and_region": [
+    14,
+    0,
+    48
+  ],
+  "before": {
+    "labeled": 0,
+    "unlabeled": 2560
+  },
+  "after": {
+    "labeled": 1,
+    "unlabeled": 2559
+  },
+  "budget_delta_regions": 1,
+  "unlabeled_delta_regions": -1,
+  "duplicate": false,
+  "oracle_gt_used_for_selection": false,
+  "oracle_gt_revealed_after_selection_for_class_balance": true
+}

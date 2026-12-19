@@ -1,0 +1,35 @@
+{
+ "dataset": "brats18",
+ "modality": "2D",
+ "seed": 20,
+ "lr": 0.01,
+ "momentum": 0.95,
+ "weight_decay": 0.0001,
+ "optimizer": "SGD",
+ "train_batch_size": 8,
+ "val_batch_size": 2,
+ "patience": 40,
+ "region_size": [
+  40,
+  48
+ ],
+ "epoch_num": 49,
+ "budget_labels": 1536,
+ "num_each_iter": 64,
+ "input_size": [
+  128,
+  128
+ ],
+ "rl_pool": 100,
+ "only_last_labeled": true,
+ "al_algorithm": "bald",
+ "bald_iter": 20,
+ "exp_name": "africa/uga_1536",
+ "exp_name_toload": "africa/supervised_init",
+ "load_weights": true,
+ "full_res": false,
+ "train": false,
+ "test": true,
+ "final_test": true,
+ "_source": "reconstructed from src/launch/brats_africa/run_init_and_uga.sh; the upstream run wrote no args.json"
+}

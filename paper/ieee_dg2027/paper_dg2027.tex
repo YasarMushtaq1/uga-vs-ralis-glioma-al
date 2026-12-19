@@ -1,0 +1,349 @@
+% ============================================================
+% IEEE DG 2027 -- 4th International Student Conference on Digital Generation
+% Astana, 24-26 February 2027. Full paper, 4-6 pages, IEEE two-column, English.
+% Compile: pdflatex paper_dg2027 && bibtex paper_dg2027 && pdflatex paper_dg2027 && pdflatex paper_dg2027
+% ============================================================
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{balance}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\graphicspath{{../../figures/}}
+\definecolor{ugablue}{RGB}{0,51,102}
+\definecolor{ralisred}{RGB}{200,16,46}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\setcounter{dbltopnumber}{2}
+
+\begin{document}
+
+\title{Uncertainty-Guided Active Learning Versus a Learned Reinforcement Policy for Low-Label Glioma Segmentation}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Sayed Yasar Ahmad Mushtaq}
+\IEEEauthorblockA{\textit{Department of Computer Science, SCAI} \\
+\textit{Nazarbayev University}\\
+Astana, Kazakhstan \\
+yasar.mushtaq@nu.edu.kz}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Abdul Fatah Rahimi}
+\IEEEauthorblockA{\textit{Department of Computer Science, SCAI} \\
+\textit{Nazarbayev University}\\
+Astana, Kazakhstan \\
+fatah.rahimi@nu.edu.kz}}
+
+\maketitle
+\begin{tikzpicture}[remember picture, overlay]
+\node[anchor=north west, align=left, font=\footnotesize, inner sep=0pt] at ([xshift=0.62in, yshift=-0.42in]current page.north west) {2027 IEEE 4th International Student Conference on Digital Generation\\24--26 February, 2027, Astana, Kazakhstan};
+\end{tikzpicture}
+
+\begin{abstract}
+Labeling brain tumor MRI pixel by pixel takes expert time. That limits how much training data segmentation models can get. Active learning lowers this cost by asking the expert to label the most useful image regions. Learned selection policies based on reinforcement learning are often presented as better than rules, but they are rarely compared with a strong uncertainty rule under the same conditions. We compare Uncertainty-Guided Acquisition (UGA), which applies the existing BALD rule to pick regions where twenty Monte Carlo dropout passes of the segmentation model disagree most, with RALIS, a reinforcement learning agent built on a Q-network. Data, patient split, segmentation network, region size and label budget are identical, and on BraTS-Africa both methods start from the same trained initializer. On BraTS2018, after 1,536 labeled regions, UGA reached a validation Dice score of 0.509 against 0.376 while running 23 percent faster. At the full budget, with both models selected by the same rule (best on validation), UGA reached a validation Dice of 0.813 against 0.782. On the BraTS-Africa cohort, repeated with two seeds, UGA again beat RALIS (test Dice 0.650 against 0.453, 95 percent confidence interval of the difference over the 38 test patients 0.161 to 0.231) and also exceeded the supervised starting model (0.600), by 0.049 (interval 0.007 to 0.097). A simple uncertainty rule is therefore a strong baseline that learned policies must beat.
+\end{abstract}
+
+\begin{IEEEkeywords}
+active learning, brain tumor segmentation, Monte Carlo dropout, reinforcement learning, medical image analysis
+\end{IEEEkeywords}
+
+\section{Introduction}
+Deep networks segment gliomas in multimodal MRI well when they are trained on voxel labels \cite{menze2015brats,bakas2017tcga,bakas2018identifying}. Producing those labels takes radiologists many hours per patient. This is why large labeled sets are rare outside challenges.
+
+Pool-based active learning (AL) reduces this cost. A model is trained. The useful unlabeled data are chosen. An expert labels them. The model is retrained. For segmentation, labeling regions of a slice rather than whole volumes saves more effort \cite{casanova2020ralis}.
+
+The key design choice is the selection rule. Hand-made rules pick the data the model is most uncertain about \cite{houlsby2011,gal2017active}. RALIS instead trains a reinforcement learning (RL) agent to choose regions that raise validation accuracy \cite{casanova2020ralis}. It has been adapted to BraTS \cite{ralmissoftware}. A learned policy is attractive, but it adds a second network, a replay memory, a noisy reward and a costly training stage. Whether this pays off for medical images is an open question.
+
+We ask: \emph{can an uncertainty rule match or beat a trained RL policy for glioma segmentation, at lower cost?} UGA uses the existing BALD selection rule \cite{houlsby2011,gal2017active}; we do not propose a new rule. Our contribution is the glioma segmentation comparison: (1) a comparison of this uncertainty rule (UGA) and a trained, frozen RALIS policy on the same data, model and label budget; (2) an evaluation of label efficiency, per-class accuracy and compute cost on BraTS2018; and (3) an external check on BraTS-Africa with two seeds, a shared trained initializer and patientlevel confidence intervals, including findings that do not favor UGA. Section II reviews related work, Section III describes the methods, Section IV the setup, Section V the results and Sections VI--VII discuss them and conclude.
+
+\section{Related Work}
+\subsection{Glioma Segmentation and Its Annotation Cost}
+The BraTS benchmark set the standard multimodal data, labels and metrics for glioma sub-region segmentation \cite{menze2015brats,bakas2017tcga}, and its challenge reports show that convolutional networks dominate the task \cite{bakas2018identifying}. Strong systems range from the multi-scale 3-D DeepMedic \cite{kamnitsas2017deepmedic} to U-Net \cite{ronneberger2015unet} and the self-configuring nnU-Net \cite{isensee2021nnunet}. All of them rely on dense voxel labels drawn by experts, and their accuracy is usually reported with the full training set. How accuracy behaves when only a small, chosen part of the data is labeled is studied much less. BraTS-Africa \cite{adewole2023bratsafrica,bratsafrica2024tcia} adds a population with lower image quality and fewer cases, where label cost matters even more and models trained elsewhere can transfer poorly.
+
+\subsection{Uncertainty-Based Active Learning}
+Classic AL selects the samples the model is least sure about \cite{lewis1994sequential,settles2009survey}. For deep networks, Houlsby \emph{et al.} proposed the mutual information between prediction and model parameters (BALD) \cite{houlsby2011}, and Gal \emph{et al.} made it practical by treating dropout as approximate Bayesian inference \cite{gal2016dropout,gal2017active}. Kendall and Gal separated this model (epistemic) uncertainty, which new labels can reduce, from data (aleatoric) noise, which they cannot \cite{kendall2017uncertainties}. Ensembles give a stronger but costlier uncertainty estimate \cite{beluch2018ensembles}. A known weakness is redundancy: the top-scored samples of one batch are often alike. BatchBALD \cite{kirsch2019batchbald} scores batches jointly and the core-set method \cite{sener2018coreset} selects for diversity instead of uncertainty. Surveys report that no criterion wins everywhere and that careful random or uncertainty baselines are often hard to beat \cite{ren2021survey}. UGA uses plain MC-dropout BALD with grouped candidates, which adds some diversity at no extra cost.
+
+\subsection{Active Learning for Medical Image Segmentation}
+In segmentation the labeling unit matters as much as the criterion. Suggestive annotation \cite{yang2017suggestive} combines bootstrap uncertainty with similarity for gland and lymph-node images, Nath \emph{et al.} use uncertainty and mutual information to select 3-D medical volumes \cite{nath2021diminishing}, and Ma \emph{et al.} studied uncertainty-based querying on BraTS \cite{ma2024breaking}. CEREALS \cite{mackowiak2018cereals} and RALIS \cite{casanova2020ralis} show that labeling regions instead of whole images saves effort. Budd \emph{et al.} review this field and note that most methods are tested on one dataset, with different budgets and few repeated runs \cite{budd2021survey}, which makes them hard to compare.
+
+\subsection{Learned Acquisition Policies}
+A different line learns the selection rule itself. Konyushkova \emph{et al.} learn it by regression from simulated AL runs \cite{konyushkova2017learning}, and Fang \emph{et al.} train an RL agent for text \cite{fang2017learning}. RALIS frames region selection as a Markov decision process solved with a deep Q-network \cite{mnih2015dqn,vanhasselt2016double}, rewarded by the change in validation IoU, and beat uncertainty rules on natural-image benchmarks \cite{casanova2020ralis}; RALMIS adapts it to BraTS \cite{ralmissoftware}. These policies need a labeled set to learn on, a separate training stage and a reward that is itself noisy. Their reported gains are usually measured without counting this training cost and on the data they were trained on.
+
+\begin{table}[t]
+\caption{Representative Acquisition Approaches}
+\label{tab:related}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Approach & Selection signal & Unit & Extra training \\
+\midrule
+Least confidence \cite{lewis1994sequential} & softmax uncertainty & sample & none \\
+MC-dropout BALD \cite{gal2017active} & mutual information & image & none \\
+Ensembles \cite{beluch2018ensembles} & ensemble disagreement & image & several models \\
+Core-set \cite{sener2018coreset} & feature-space coverage & image & none \\
+Suggestive \cite{yang2017suggestive} & bootstrap + similarity & image & several models \\
+CEREALS \cite{mackowiak2018cereals} & uncertainty + cost & region & cost model \\
+RALIS \cite{casanova2020ralis} & learned Q-value & region & RL agent \\
+UGA (BALD \cite{houlsby2011}) & MC-dropout mutual inf. & region & none \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Research Gap}
+Table~\ref{tab:related} summarizes the main families. Two questions remain open. First, learned policies are rarely compared with a strong uncertainty rule under the same data, model, unit and budget, with the cost of training the policy counted. Second, they are rarely tested on a new patient population. We address both: a controlled comparison on BraTS2018 and an external check on BraTS-Africa with two seeds and confidence intervals.
+
+\section{Methods}
+\subsection{Shared Active-Learning Loop}
+Each training slice is divided into non-overlapping regions of 40 by 48 pixels. A segmentation network is initially trained on a labeled set. In every round, the selection rule chooses 64 regions from the pool. The oracle then provides the labels for these regions. The network is retrained for 49 epochs. The segmenter is a 2-D feature pyramid network \cite{lin2017fpn}, using a ResNet-50 backbone \cite{he2016resnet} (ImageNet-pretrained on BraTS2018, randomly initialized on BraTS-Africa) and handles four output classes. Figure~\ref{fig:loop} shows the loop. The methods differ in the selection branch and, for the BraTS2018 test, in the evaluated checkpoint (Section IV-B).
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[node distance=3mm and 6mm,
+  box/.style={rectangle, rounded corners=2pt, draw=black!35, fill=black!3, align=center, font=\footnotesize, minimum height=11mm, text width=25mm, inner sep=2pt},
+  uga/.style={box, draw=ugablue!60, fill=ugablue!8}, ral/.style={box, draw=ralisred!60, fill=ralisred!7},
+  arr/.style={-{Latex[length=1.8mm]}, black!55, thick}]
+\node[box] (pool) {Unlabeled pool of\\$40\times48$ regions};
+\node[uga, above right=1.5mm and 8mm of pool] (u) {\textbf{UGA}: 20 MC-dropout passes, mutual information};
+\node[ral, below right=1.5mm and 8mm of pool] (r) {\textbf{RALIS}: frozen Q-network, 231 features per region};
+\node[box, right=8mm of $(u.east)!0.5!(r.east)$] (pick) {Pick 64 regions;\\oracle labels them};
+\node[box, right=6mm of pick] (re) {Retrain segmenter, validate};
+\draw[arr] (pool.east) -- ++(3mm,0) |- (u.west);
+\draw[arr] (pool.east) -- ++(3mm,0) |- (r.west);
+\draw[arr] (u.east) -- ++(3mm,0) |- (pick.west);
+\draw[arr] (r.east) -- ++(3mm,0) |- (pick.west);
+\draw[arr] (pick) -- (re);
+\draw[arr] (re.south) -- ++(0,-16mm) -| node[pos=0.25, below, font=\scriptsize]{repeat until the budget is reached} (pool.south);
+\end{tikzpicture}}
+\caption{Shared regional active-learning loop. Data, split, model, region size, retraining and budget are the same for both methods; the selection rule changes.}
+\label{fig:loop}
+\end{figure}
+
+\subsection{UGA: Uncertainty-Guided Acquisition}
+UGA uses the existing BALD rule \cite{houlsby2011,gal2017active} to select regions for labeling. It keeps dropout during inference and runs the segmenter $T = 20$ times. For each pixel $u$, let $\mathbf{p}_t(u)$ be the softmax vector from the $t$-th pass and $\bar{\mathbf{p}}(u)$ the average across all passes. The pixel score estimates the mutual information between the label and model parameters \cite{houlsby2011,gal2017active}:
+\begin{equation}
+a(u)=\mathbb{H}\big[\bar{\mathbf{p}}(u)\big]-\frac{1}{T}\sum_{t=1}^{T}\mathbb{H}\big[\mathbf{p}_t(u)\big],
+\label{eq:mi}
+\end{equation}
+where $\mathbb{H}$ is the Shannon entropy. This score is high when individual predictions are confident but differ from one another---indicating where a new label could reduce model uncertainty. A region $R$ is scored as the mean $A(R)$ of $a(u)$ over all pixels in $R$. Each round selects 64 groups of 100 candidates and keeps the best region in each group, $R^\star_g = \argmax_{R\in\mathcal{G}_g} A(R)$. UGA adds no parameters and requires no training of its own. Algorithm~\ref{alg:uga} outlines the loop.
+
+\begin{algorithm}[t]
+\caption{UGA acquisition loop}
+\label{alg:uga}
+\begin{algorithmic}[1]
+\Require initialized segmenter $f_\theta$, unlabeled pool $\mathcal{U}$, budget $B$, $G{=}64$ groups, $P{=}100$, $T{=}20$
+\State $\mathcal{L} \gets \emptyset$
+\While{$|\mathcal{L}| < B$}
+  \State draw $G$ disjoint groups $\mathcal{G}_1,\dots,\mathcal{G}_G$ of $P$ regions from $\mathcal{U}$
+  \State switch on dropout in $f_\theta$ (other layers in eval mode)
+  \For{each candidate region $R$}
+    \State run $T$ stochastic passes; compute $a(u)$ by \eqref{eq:mi} and $A(R)$
+  \EndFor
+  \State $R_g^\star \gets \argmax_{R\in\mathcal{G}_g} A(R)$ for $g=1,\dots,G$
+  \State oracle labels $\{R_g^\star\}$; move them from $\mathcal{U}$ to $\mathcal{L}$
+  \State retrain $f_\theta$ on $\mathcal{L}$ for 49 epochs; keep the best model on validation
+\EndWhile
+\State \Return $f_\theta$
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Baseline: RALIS}
+RALIS frames the selection process as a Markov decision process \cite{casanova2020ralis}. The state includes 231 hand-crafted features per candidate, such as softmax statistics, entropy and class distribution. A Conv1d Q-network evaluates each candidate and the agent selects one per group. The reward at step $t+1$ is $r_{t+1} = 100 \times (J_{t+1} - J_t)$, where $J$'s the validation mean IoU. The network is trained using double DQN \cite{mnih2015dqn,vanhasselt2016double}. We train the agent for 50 episodes on BraTS2018 using seed 55, then freeze the policy. From that point on, the agent acts greedily without learning.
+
+\section{Experimental Setup}
+\subsection{Datasets and Splits}
+Table~\ref{tab:data} summarizes both datasets. Each volume is cropped to its non-zero extent. Then either cropped or padded to $160 \times 192 \times 160$. After that, each modality is z-normalized. Labels are mapped to background, necrotic/non-enhancing core (class 1), edema (class 2). Enhancing tumor (class 3). Patients are sorted by grade and ID. Then a fixed modulo rule assigns them to an acquisition pool, a small RL training and state set, a validation set (which also serves as the RL reward set) and a held-out test set. The test set is used once per run.
+
+\begin{table}[t]
+\caption{Datasets and Deterministic Patient Splits}
+\label{tab:data}
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & BraTS2018 & BraTS-Africa \\
+\midrule
+Source & BraTS 2018, multi-center & TCIA, centers in Nigeria \\
+Patients & 285 (210 HGG, 75 LGG) & 95 gliomas \\
+Scanners & 1.5\,T and 3\,T & 1.5\,T \\
+Pool / RL / val.\ / test & 139 / 4 / 28 / 114 & 44 / 4 / 9 / 38 \\
+Budget & 1{,}536 and 35{,}584 regions & 1{,}536 regions \\
+Seeds & 1 & 2 \\
+Hardware & NVIDIA RTX 5090 & Apple M1 Pro (MPS) \\
+Role & Main benchmark & External cohort \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Protocol}
+Training uses SGD (learning rate 0.01, momentum 0.95, batch size 8) and both methods follow the same acquisition schedule. On BraTS-Africa, both methods start from the same supervised initializer. We checked this by comparing weights. The BraTS2018 runs used upstream code that did not load the initializer (found after those runs), so there both methods started from random weights. We fixed this and reran BraTS-Africa, not BraTS2018. The test checkpoint was not selected in the same way on BraTS2018: UGA was tested using its final in-memory model, while RALIS was tested using the model that scored best on validation. The full-budget test scores are therefore results from these two documented evaluation procedures and are not compared with each other. At the full budget, we compare the methods using the best validation Dice of each run, which is selected by the same rule. On BraTS-Africa, both methods were tested using their validation-best model. On BraTS2018, the methods run until they reach the full budget of 35,584 regions, which corresponds to 556 rounds. The RALIS policy was trained on episodes that used 1,536 regions, 1,536 regions represents the low-label point that is matched. On BraTS-Africa, a new initializer is first trained. The BraTS2018 RALIS policy is then reused in a frozen state to test transfer learning. The 1,536-region budget is run twice, each time with independent seeds: initializer and acquisition seeds 234/20 and 592/592. We report the validation Dice, the normalized area under the learning curve (AULC), measured over 0 to 1,536 regions including the initializer on BraTS2018 and over 64 to 1,536 regions on BraTS-Africa, the held-out test Dice (four-class mean that includes background, as computed by the code base), per-class Dice and run time. For BraTS-Africa, we also add 95 \% confidence intervals derived from 2,000 paired bootstrap resamples of the 38 test patients. Variation between rounds is measured as the mean absolute change of the validation curve between consecutive rounds.
+
+\section{Results}
+\subsection{Label Efficiency on Both Datasets}
+Fig.~\ref{fig:curves} Shows the low-label validation curves for both datasets in one plot. On both, UGA goes up faster. Stays above RALIS in every round starting from the first one. On BraTS2018, UGA hit 0.509 versus 0.376 at 1,536 regions (AULC 0.549 versus 0.366); on BraTS-Africa, averaged over two seeds, 0.657 versus 0.474 (AULC 0.601 versus 0.425), and UGA was above RALIS in all 24 rounds of both seeds. These gaps are several times bigger than the change from round to round (0.03--0.07).
+
+Fig.~\ref{fig:summary} And Table~\ref{tab:main} sum up the scores. Both methods start well below their initializer (dotted lines): retraining on a few regions first makes the model worse. On BraTS2018, the first RALIS round predicts only background (Dice 0.247); on BraTS-Africa it almost misses the tumor (tumor-class Dice at most 0.06).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=\columnwidth, height=4.5cm, xmin=0, xmax=1600, ymin=0.2, ymax=0.75,
+  xlabel={Acquired regions}, ylabel={Validation Dice}, scaled x ticks=false,
+  xtick={0,256,512,768,1024,1280,1536}, tick label style={font=\scriptsize},
+  xlabel style={font=\footnotesize}, ylabel style={font=\footnotesize}, ymajorgrids, grid style={black!8},
+  legend style={font=\tiny, at={(0.5,1.02)}, anchor=south, draw=none, legend columns=3, /tikz/every even column/.append style={column sep=3pt}}]
+\addplot[ugablue, thick, mark=*, mark size=0.9pt] coordinates {(64,0.4275) (128,0.5241) (192,0.4119) (256,0.4805) (320,0.5135) (384,0.5473) (448,0.5491) (512,0.5509) (576,0.5420) (640,0.5694) (704,0.5272) (768,0.5530) (832,0.5976) (896,0.5516) (960,0.5922) (1024,0.5380) (1088,0.5923) (1152,0.5798) (1216,0.5909) (1280,0.6029) (1344,0.6367) (1408,0.5494) (1472,0.5873) (1536,0.5089)};
+\addplot[ralisred, thick, mark=square*, mark size=0.9pt] coordinates {(64,0.2473) (128,0.3161) (192,0.3132) (256,0.3225) (320,0.3456) (384,0.3717) (448,0.3962) (512,0.3872) (576,0.3532) (640,0.3932) (704,0.4344) (768,0.3364) (832,0.3406) (896,0.3479) (960,0.3958) (1024,0.3774) (1088,0.3557) (1152,0.3737) (1216,0.3675) (1280,0.3458) (1344,0.4111) (1408,0.4013) (1472,0.3571) (1536,0.3762)};
+\addplot[black!60, densely dotted, thick] coordinates {(0,0.603) (1600,0.603)};
+\addplot[ugablue!60, thick, dashed, mark=o, mark size=0.9pt] coordinates {(64,0.5437) (128,0.5720) (192,0.4860) (256,0.4962) (320,0.5229) (384,0.6096) (448,0.6053) (512,0.6512) (576,0.5725) (640,0.5979) (704,0.5781) (768,0.5792) (832,0.6313) (896,0.6273) (960,0.5856) (1024,0.5774) (1088,0.6268) (1152,0.5956) (1216,0.6423) (1280,0.6324) (1344,0.7043) (1408,0.6593) (1472,0.6643) (1536,0.6569)};
+\addplot[ralisred!60, thick, dashed, mark=square, mark size=0.9pt] coordinates {(64,0.2626) (128,0.3664) (192,0.3567) (256,0.4365) (320,0.3584) (384,0.4165) (448,0.4399) (512,0.3822) (576,0.4097) (640,0.4451) (704,0.4490) (768,0.5249) (832,0.3356) (896,0.4398) (960,0.4454) (1024,0.4924) (1088,0.3971) (1152,0.4747) (1216,0.4202) (1280,0.4801) (1344,0.4811) (1408,0.4833) (1472,0.4303) (1536,0.4745)};
+\addplot[black!35, densely dotted, thick] coordinates {(0,0.676) (1600,0.676)};
+\legend{UGA BraTS2018, RALIS BraTS2018, Init.\ BraTS2018, UGA BraTS-Africa, RALIS BraTS-Africa, Init.\ BraTS-Africa}
+\end{axis}
+\end{tikzpicture}
+\caption{Validation Dice plotted against acquired regions in the low-label regime for both datasets. Solid line: BraTS2018 (28 validation patients, one seed). Dashed line: BraTS-Africa (9 validation patients, average of two seeds). Dotted line: supervised initializers (BraTS-Africa: average of the two seeds' initializers; BraTS2018: the initializer was not loaded in these runs, see Section IV-B). No smoothing was applied.}
+\label{fig:curves}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=\columnwidth, height=4.2cm, bar width=8pt,
+  symbolic x coords={B18 Val@1536, B18 AULC, B18 Best val, BA Val@1536, BA AULC, BA Test@1536},
+  xtick=data, x tick label style={font=\scriptsize, rotate=20, anchor=north east, inner sep=1pt},
+  ymin=0, ymax=1.0, ytick={0,0.2,0.4,0.6,0.8,1}, ylabel={Score}, ylabel style={font=\footnotesize}, tick label style={font=\scriptsize},
+  ymajorgrids, grid style={black!8}, enlarge x limits=0.1,
+  legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, draw=none, legend columns=-1},
+  error bars/y dir=both, error bars/y explicit,
+  nodes near coords, nodes near coords style={font=\tiny, rotate=90, anchor=west, /pgf/number format/fixed, /pgf/number format/precision=2, /pgf/number format/fixed zerofill}]
+\addplot[fill=ralisred!80, draw=none] coordinates {(B18 Val@1536,0.376) (B18 AULC,0.366) (B18 Best val,0.782) (BA Val@1536,0.474) +- (0,0.004) (BA AULC,0.425) +- (0,0.011) (BA Test@1536,0.453) +- (0,0.028)};
+\addplot[fill=ugablue!85, draw=none] coordinates {(B18 Val@1536,0.509) (B18 AULC,0.549) (B18 Best val,0.813) (BA Val@1536,0.657) +- (0,0.017) (BA AULC,0.601) +- (0,0.003) (BA Test@1536,0.650) +- (0,0.007)};
+\legend{RALIS, UGA}
+\end{axis}
+\end{tikzpicture}
+\caption{Summary scores for both datasets. B18: BraTS2018 (one seed; AULC over 0--1,536; Best val: best validation Dice at the full 35,584-region budget, same selection rule for both). BA: BraTS-Africa (average of two seeds, all at 1,536 regions; error bars cover the range between the two seeds). The axis begins at zero.}
+\label{fig:summary}
+\end{figure}
+
+\begin{table}[t]
+\caption{Main Results on Both Datasets}
+\label{tab:main}
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Measure & RALIS & UGA & Diff. \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{BraTS2018 (one seed)}} \\
+Val.\ Dice, 1{,}536 regions & 0.376 & \textbf{0.509} & $+0.133$ \\
+AULC, 0--1{,}536 & 0.366 & \textbf{0.549} & $+0.183$ \\
+Best val.\ Dice, full & 0.782 & \textbf{0.813} & $+0.031$ \\
+Run time (h, RTX 5090) & 24.39 & \textbf{18.87} & $-5.52$ \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{BraTS-Africa, 1{,}536 regions (mean of two seeds)}} \\
+Val.\ Dice & 0.474 & \textbf{0.657} & $+0.183$ \\
+AULC, 64--1{,}536 & 0.425 & \textbf{0.601} & $+0.176$ \\
+Test Dice & 0.453 & \textbf{0.650} & $+0.197$ \\
+\quad 95\% CI (38 patients) & [0.422, 0.486] & [0.616, 0.682] & [0.161, 0.231] \\
+Test Dice, s1/s2 & 0.425/0.480 & \textbf{0.642/0.657} & $+0.218$/$+0.177$ \\
+\bottomrule
+\multicolumn{4}{@{}l}{\scriptsize Diff.: UGA $-$ RALIS. s1, s2: seeds 1 and 2.}\\
+\multicolumn{4}{@{}l}{\scriptsize BraTS-Africa initializer test Dice: 0.600 [0.537, 0.661].}\\
+\multicolumn{4}{@{}l}{\scriptsize BraTS-Africa UGA $-$ initializer: $+0.049$ [0.007, 0.097].}
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.42\textwidth}\centering
+\includegraphics[width=\linewidth]{qualitative_masks.jpg}\\[-1mm]
+{\footnotesize (a) BraTS2018, full budget: FLAIR, T1ce, ground truth, RALIS, UGA}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.555\textwidth}\centering
+\includegraphics[width=\linewidth]{africa_qualitative_masks.png}\\[-1mm]
+{\footnotesize (b) BraTS-Africa, 1{,}536 regions, seed 1, fixed rerun: FLAIR, T1c, ground truth, initializer, RALIS, UGA}
+\end{minipage}
+\caption{Qualitative segmentation on held-out test slices of both datasets. Red: necrotic/non-enhancing core; green: edema; yellow: enhancing tumor. BraTS-Africa slices were chosen from the ground truth only (four evenly spaced test patients, largest tumor slice).}
+\label{fig:masks}
+\end{figure*}
+
+\subsection{Qualitative Results}
+Fig.~\ref{fig:masks} Shows test slices from both datasets side by side.
+
+On BraTS2018, RALIS often misses or mislabels the necrotic core and over-segments edema, while UGA follows the sub-region borders more closely. These BraTS2018 masks come from differently selected checkpoints, so they are illustrative only. On BraTS-Africa, the initializer labels most of the tumor as edema, RALIS misses parts of the tumor and UGA places the core and enhancing tumor better but marks too little edema, which matches its per-class scores.
+
+\subsection{Test Accuracy per Tumor Class}
+Fig.~\ref{fig:classes} Puts the per-class test Dice of both datasets in one chart. On BraTS2018 at the full budget, UGA's final model reached 0.800 and RALIS's validation-best model 0.755 and both clearly improved on the initializer (0.611). Because the checkpoints were selected differently, we do not rank the methods on these test scores. On BraTS-Africa, UGA beat RALIS in both seeds, by 0.218 (95\% CI 0.179--0.252) and 0.177 (0.125--0.221); in none of the 2,000 resamples was the difference zero or below. UGA's biggest gains were on the core and the enhancing tumor. However, it lost 0.24--0.30 Dice on edema against the initializer. Its overall improvement over the initializer was small but positive in both seeds (seed 1: $+0.053$, CI 0.010 to 0.104; seed 2: $+0.046$, CI 0.000 to 0.096), and it is the weakest result here, since the seed 2 interval touches zero. RALIS, with the policy learned on BraTS2018, fell 0.13--0.16 below the initializer in both seeds. Fig.~\ref{fig:forest} Shows these paired differences with their intervals.
+
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=0.95\textwidth, height=4.0cm, bar width=8pt,
+  symbolic x coords={B18 Class 1, B18 Class 2, B18 Class 3, B18 Mean, BA Class 1, BA Class 2, BA Class 3, BA Mean},
+  xtick=data, ymin=0, ymax=1.0, ytick={0,0.2,0.4,0.6,0.8,1}, ylabel={Test Dice}, ylabel style={font=\footnotesize},
+  tick label style={font=\scriptsize}, ymajorgrids, grid style={black!8}, enlarge x limits=0.07,
+  legend style={font=\scriptsize, at={(0.5,1.02)}, anchor=south, draw=none, legend columns=-1, /tikz/every even column/.append style={column sep=6pt}},
+  error bars/y dir=both, error bars/y explicit,
+  nodes near coords, nodes near coords style={font=\tiny, rotate=90, anchor=west, /pgf/number format/fixed, /pgf/number format/precision=2, /pgf/number format/fixed zerofill}]
+\addplot[fill=black!30, draw=none] coordinates {(B18 Class 1,0.175) (B18 Class 2,0.619) (B18 Class 3,0.654) (B18 Mean,0.611) (BA Class 1,0.363) +- (0,0.014) (BA Class 2,0.675) +- (0,0.002) (BA Class 3,0.371) +- (0,0.028) (BA Mean,0.600) +- (0,0.011)};
+\addplot[fill=ralisred!80, draw=none] coordinates {(B18 Class 1,0.587) (B18 Class 2,0.680) (B18 Class 3,0.757) (B18 Mean,0.755) (BA Class 1,0.204) +- (0,0.012) (BA Class 2,0.304) +- (0,0.039) (BA Class 3,0.318) +- (0,0.059) (BA Mean,0.453) +- (0,0.028)};
+\addplot[fill=ugablue!85, draw=none] coordinates {(B18 Class 1,0.657) (B18 Class 2,0.753) (B18 Class 3,0.791) (B18 Mean,0.800) (BA Class 1,0.537) +- (0,0.052) (BA Class 2,0.403) +- (0,0.027) (BA Class 3,0.671) +- (0,0.004) (BA Mean,0.650) +- (0,0.007)};
+\legend{Initializer, RALIS, UGA}
+\end{axis}
+\end{tikzpicture}
+\caption{Held-out test Dice per tumor class on both datasets. B18: BraTS2018, 114 test patients, one seed, at the full 35,584-region budget (UGA final model, RALIS validation-best model; not a head-to-head comparison). BA: BraTS-Africa, 38 test patients, mean of two seeds at 1,536 regions (error bars span the two seeds). Class 1: necrotic/non-enhancing core; 2: edema; 3: enhancing tumor; Mean: four-class mean including background.}
+\label{fig:classes}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.74\columnwidth, height=3.3cm, xmin=-0.05, xmax=0.3, xlabel={Difference in test Dice (BraTS-Africa)}, scaled x ticks=false,
+  xtick={-0.05,0,0.05,0.1,0.15,0.2,0.25,0.3}, x tick label style={/pgf/number format/fixed}, tick label style={font=\scriptsize},
+  xlabel style={font=\footnotesize}, ytick={1,2,3,4,5,6},
+  yticklabels={{UGA$-$RALIS, seed 1}, {UGA$-$RALIS, seed 2}, {UGA$-$RALIS, mean}, {UGA$-$Init., seed 1}, {UGA$-$Init., seed 2}, {UGA$-$Init., mean}},
+  y dir=reverse, ymin=0.4, ymax=6.6, xmajorgrids, grid style={black!8}, error bars/x dir=both, error bars/x explicit]
+\addplot[only marks, mark=*, ugablue, mark size=1.6pt] coordinates {(0.218,1) -= (0.039,0) += (0.035,0) (0.177,2) -= (0.052,0) += (0.044,0) (0.197,3) -= (0.036,0) += (0.033,0) (0.053,4) -= (0.043,0) += (0.051,0) (0.046,5) -= (0.045,0) += (0.051,0) (0.049,6) -= (0.042,0) += (0.047,0)};
+\addplot[black!50, dashed] coordinates {(0,0.4) (0,6.6)};
+\end{axis}
+\end{tikzpicture}
+\caption{BraTS-Africa: paired differences in held-out test Dice with 95\% bootstrap confidence intervals over the 38 test patients (2,000 resamples). The dashed line marks no difference. UGA beats RALIS in both seeds. The difference from the supervised initializer is positive but small; the seed 2 interval just reaches zero.}
+\label{fig:forest}
+\end{figure}
+
+
+\subsection{Compute Cost}
+On BraTS2018, UGA finished the 556 rounds in 18.87 h versus 24.39 h for frozen RALIS on the same GPU (23\% less) and RALIS also needed its 50-episode agent training beforehand. GPU use was light: frozen RALIS peaked at 2.0 GB of the 32 GB card with 8.7\% mean utilization, so repeated retraining and data handling, not raw compute, dominate. On BraTS-Africa, summed round times were similar (UGA 2.0 h in both seeds, RALIS 2.2 and 2.1 h), but some runs overlapped on the laptop.
+
+\section{Discussion}
+\emph{Evidence.} On BraTS2018, the uncertainty rule outperformed the learned policy in label efficiency and time, and reached a higher best validation Dice at the full budget. On BraTS-Africa, with both methods starting from the same trained initializer, the uncertainty rule also outperformed the transferred policy in both seeds and the confidence intervals for the difference do not include zero. The gaps with few labels are the strongest evidence. The full-budget test scores come from two different checkpoint selection rules, so we do not use them to compare the methods. The 0.031 gap in best validation Dice comes from one run per method and is measured on the set used to pick the checkpoint, so it is only suggestive. On BraTS-Africa, the evidence supports the idea that UGA is better than the transferred policy in these two runs. UGA also improved on the supervised initializer in both seeds, but only by about 0.05, and the lower end of the interval is near zero. The confidence intervals reflect variation across the 38 test patients. They do not reflect variation across training runs.
+
+\emph{Interpretation (not tested).} Two properties of RALIS may explain why RALIS curves are weaker and noisier. RALIS reward is the difference between two noisy validation scores. RALIS policy was trained using 16 regions per step,. It was evaluated using 64 regions. On BraTS-Africa, features learned on BraTS2018 may not transfer to a new cohort. UGA score comes directly from the model being trained and targets uncertainty that new labels can reduce. This fits the gains seen on the rare core class. The mechanism was not tested.
+
+\emph{Relation to prior work.} Casanova et al. Found that RALIS beats uncertainty rules on natural images \cite{casanova2020ralis}. On glioma MRI, we find the opposite. This agrees with surveys that say strong uncertainty or random baselines are hard to beat and that gains rarely transfer between domains \cite{ren2021survey,budd2021survey}. Our BraTS2018 test Dice (0.755 for RALIS and 0.800 for UGA, from different checkpoints) is near or slightly above the values reported by Ma and colleagues on BraTS for random-query active learning and full supervision (0.70--0.77 \cite{ma2024breaking}). Their protocol, data version and labeling unit differ, so the comparison is contextual, not direct. Batch-aware or diversity-based rules \cite{kirsch2019batchbald,sener2018coreset} were not tested. May reduce the redundancy caused by pure uncertainty.
+
+\emph{Unfavorable findings.} With few labels, both methods first made the model worse than its initializer. An uncertainty-only rule can neglect a class that the model already handles well, such as edema on BraTS-Africa. The time saving was small on the laptop.
+
+\emph{Limitations and responsible use.} BraTS2018 was run with one seed and has no confidence intervals. Its runs also used the code in which the initializer was not loaded, so both methods started from random weights. Its final test scores also use different checkpoints. We could not rerun it with the fix because its GPU was no longer available. Its learning curves support the reported advantage in those runs, but they do not show how consistently it would hold across repeated training runs. BraTS-Africa was run with two seeds and its intervals apply only to test patients. The patient split was rebuilt deterministically because the original split was lost. The RALIS agent was trained by us because no pretrained agent exists. Region counts approximate annotation time but do not measure it. The score is a 2-D four-class mean, not the BraTS whole-tumor score. Both datasets are public and de-identified. They are used under their terms. The models are research tools, not clinically validated. They must not be used for diagnosis. The drop on BraTS-Africa shows that methods built on data from well-resourced centers can underperform on under-represented populations. Therefore, any reuse should be checked against a local supervised baseline.
+
+\section{Conclusion}
+We found that a plain uncertainty rule that reuses the segmentation model beat a trained reinforcement-learning policy for low-label glioma segmentation on BraTS2018 and, for both seeds, on the BraTS-Africa cohort, while needing no extra network or training stage. The full-budget test scores on BraTS2018 come from different checkpoint selection rules, so we do not use them to compare the methods. On the new cohort, with a shared trained initializer, UGA also improved on the supervised starting model by a small margin (about 0.05 Dice). Learned acquisition policies should therefore always be compared with a strong uncertainty baseline and a supervised reference. Future work will rerun BraTS2018 with the fix, add seeds there, measure real annotation time and report patient-wise 3-D sub-region scores.
+
+\section*{Acknowledgment}
+The code, the configurations, the patient split files, the per-round curves and a trace from each reported number to its source are available at \url{https://github.com/YasarMushtaq1/uga-vs-ralis-glioma-al}.
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

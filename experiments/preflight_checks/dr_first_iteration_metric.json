@@ -1,0 +1,11 @@
+{
+  "vl_iu_current": 0.25105463660543464,
+  "class_metrics": [
+    0.9894097254900106,
+    0.0,
+    0.014808820931727966,
+    0.0
+  ],
+  "metric": "repository 2D validation mean overlap returned as val_iu",
+  "patients": 28
+}

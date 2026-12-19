@@ -1,0 +1,30 @@
+{
+  "status": "pass",
+  "replay_size": 16,
+  "batch_size": 16,
+  "predicted_q": {
+    "min": 2.752887010574341,
+    "mean": 3.762883186340332,
+    "max": 4.425475597381592
+  },
+  "target_q": {
+    "min": 4.253194332122803,
+    "mean": 4.261568069458008,
+    "max": 4.341978549957275
+  },
+  "td_target": {
+    "min": 29.35440444946289,
+    "mean": 29.362770080566406,
+    "max": 29.443099975585938
+  },
+  "diagnostic_eval_mode_huber_loss": 25.09988784790039,
+  "upstream_train_mode_huber_loss": 28.22905,
+  "loss_note": "The upstream logged train-mode loss is authoritative; the diagnostic value was computed before optimization with the policy in eval mode and differs because the DQN contains BatchNorm.",
+  "parameter_norm_before": 69.5582741823525,
+  "parameter_norm_after": 69.55820738802777,
+  "checksum_before": "0c644b054ccba40735abae3e2e73432771f82912f62d54dd020fb7634bba298c",
+  "checksum_after": "238a5646f9f6cc8ca3028a68cd730fa35ad90d58434e9a1c12f649cc0f116691",
+  "parameters_changed": true,
+  "target_behavior": "initial hard copy; no scheduled hard update during this optimizer call",
+  "finite": true
+}

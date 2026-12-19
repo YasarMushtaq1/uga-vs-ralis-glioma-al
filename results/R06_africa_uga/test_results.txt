@@ -1,0 +1,2 @@
+Val loss, Val Acc, Mean dice, Mean dice cl0, Mean dice cl1, Mean dice cl2, Mean dice cl3
+0.161844,0.972308,0.583692,0.986808,0.455483,0.333548,0.558929,

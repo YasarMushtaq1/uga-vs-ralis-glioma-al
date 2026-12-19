@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "manifest_sha256": "4618591f06e5a99a07bd5308a1e80f4d81eb308b67c563eb2f5750aec9c7fd5d",
+  "partition_counts": {
+    "d_s": 1,
+    "d_t": 3,
+    "d_v": 139,
+    "d_r": 28,
+    "held_out_test": 114
+  },
+  "acquisition_dataset_role": "d_v only",
+  "acquired_regions": 35584,
+  "unique_acquired_regions": 35584,
+  "duplicate_acquisitions": 0,
+  "d_r_in_acquisition": 0,
+  "held_out_test_in_acquisition": 0,
+  "held_out_test_used_for_checkpointing": false,
+  "held_out_test_evaluations": 1
+}

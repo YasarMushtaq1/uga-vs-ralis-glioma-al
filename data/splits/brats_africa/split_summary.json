@@ -1,0 +1,11 @@
+{
+  "patients": 95,
+  "counts": {
+    "d_s": 1,
+    "d_t": 3,
+    "d_v": 44,
+    "d_r": 9,
+    "test": 38
+  },
+  "manifest_sha256": "d1ea4d5a4520ef74bdc23bb07ae4c8af8662e1c8370bf3c175d737fb2685fe30"
+}

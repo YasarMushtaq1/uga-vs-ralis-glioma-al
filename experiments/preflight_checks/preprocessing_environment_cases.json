@@ -1,0 +1,200 @@
+[
+  {
+    "patient_id": "pat_13",
+    "subject_id": "Brats18_CBICA_ABM_1",
+    "grade": "HGG",
+    "modalities": [
+      "t1",
+      "t1ce",
+      "t2",
+      "flair"
+    ],
+    "raw_shape": [
+      240,
+      240,
+      155,
+      4
+    ],
+    "raw_modality_stats": {
+      "t1": {
+        "min": 0.0,
+        "max": 598.0,
+        "mean": 46.003663754480286
+      },
+      "t1ce": {
+        "min": 0.0,
+        "max": 1467.0,
+        "mean": 51.67898252688172
+      },
+      "t2": {
+        "min": 0.0,
+        "max": 495.0,
+        "mean": 23.37132269265233
+      },
+      "flair": {
+        "min": 0.0,
+        "max": 727.0,
+        "mean": 25.476305667562723
+      }
+    },
+    "raw_spacing": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "raw_orientation": "LPS",
+    "processed_volume_shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "processed_slice_shape": [
+      160,
+      192,
+      4
+    ],
+    "processed_modality_stats": {
+      "t1": {
+        "min": -3.364987850189209,
+        "max": 3.5511021614074707,
+        "mean": -3.079096495639533e-05
+      },
+      "t1ce": {
+        "min": -3.215214252471924,
+        "max": 11.558231353759766,
+        "mean": -1.379330933559686e-05
+      },
+      "t2": {
+        "min": -2.6201999187469482,
+        "max": 5.981847286224365,
+        "mean": -1.5762845578137785e-05
+      },
+      "flair": {
+        "min": -2.736354351043701,
+        "max": 9.368792533874512,
+        "mean": -1.330057784798555e-05
+      }
+    },
+    "labels_before_conversion": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "labels_after_conversion": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "slices_produced": 160,
+    "foreground_voxels": 39772,
+    "finite": true,
+    "nonzero_voxels_by_modality": {
+      "t1": 1377643,
+      "t1ce": 1377643,
+      "t2": 1377560,
+      "flair": 1377593
+    }
+  },
+  {
+    "patient_id": "pat_71",
+    "subject_id": "Brats18_TCIA02_283_1",
+    "grade": "HGG",
+    "modalities": [
+      "t1",
+      "t1ce",
+      "t2",
+      "flair"
+    ],
+    "raw_shape": [
+      240,
+      240,
+      155,
+      4
+    ],
+    "raw_modality_stats": {
+      "t1": {
+        "min": 0.0,
+        "max": 1549.0,
+        "mean": 117.16820721326165
+      },
+      "t1ce": {
+        "min": 0.0,
+        "max": 3336.0,
+        "mean": 133.43598767921148
+      },
+      "t2": {
+        "min": 0.0,
+        "max": 3062.0,
+        "mean": 127.40918122759857
+      },
+      "flair": {
+        "min": 0.0,
+        "max": 1032.0,
+        "mean": 57.50027766577061
+      }
+    },
+    "raw_spacing": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "raw_orientation": "LPS",
+    "processed_volume_shape": [
+      160,
+      192,
+      160,
+      4
+    ],
+    "processed_slice_shape": [
+      160,
+      192,
+      4
+    ],
+    "processed_modality_stats": {
+      "t1": {
+        "min": -4.099513053894043,
+        "max": 3.4758145809173584,
+        "mean": 3.2774607916508103e-06
+      },
+      "t1ce": {
+        "min": -3.6814181804656982,
+        "max": 9.286101341247559,
+        "mean": 3.2432875741505995e-05
+      },
+      "t2": {
+        "min": -3.037004232406616,
+        "max": 7.209122657775879,
+        "mean": 1.5230576536851004e-05
+      },
+      "flair": {
+        "min": -3.739936351776123,
+        "max": 5.729330062866211,
+        "mean": 4.1877228795783594e-06
+      }
+    },
+    "labels_before_conversion": [
+      0,
+      1,
+      2,
+      4
+    ],
+    "labels_after_conversion": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "slices_produced": 160,
+    "foreground_voxels": 67704,
+    "finite": true,
+    "nonzero_voxels_by_modality": {
+      "t1": 1246537,
+      "t1ce": 1246537,
+      "t2": 1246537,
+      "flair": 1246537
+    }
+  }
+]

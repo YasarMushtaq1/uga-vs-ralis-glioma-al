@@ -1,0 +1,327 @@
+{
+  "size": 16,
+  "genuine_transitions": 16,
+  "batch_size": 16,
+  "transitions": [
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 10,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        14,
+        0,
+        48
+      ]
+    },
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 40,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        13,
+        120,
+        0
+      ]
+    },
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 25,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        22,
+        120,
+        0
+      ]
+    },
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 11,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        11,
+        120,
+        0
+      ]
+    },
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 32,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        47,
+        120,
+        0
+      ]
+    },
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 38,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        40,
+        120,
+        0
+      ]
+    },
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 44,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        17,
+        120,
+        0
+      ]
+    },
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 31,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        0,
+        0,
+        48
+      ]
+    },
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 37,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        25,
+        120,
+        96
+      ]
+    },
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 30,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        25,
+        120,
+        0
+      ]
+    },
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 23,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        34,
+        120,
+        0
+      ]
+    },
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 24,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        24,
+        120,
+        0
+      ]
+    },
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 5,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        18,
+        120,
+        0
+      ]
+    },
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 43,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        26,
+        120,
+        0
+      ]
+    },
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 3,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        20,
+        120,
+        0
+      ]
+    },
+    {
+      "state_shape": [
+        1,
+        50,
+        231
+      ],
+      "action": 40,
+      "reward": 25.1054630279541,
+      "next_state_shape": [
+        1,
+        50,
+        231
+      ],
+      "done": false,
+      "region": [
+        2,
+        120,
+        0
+      ]
+    }
+  ]
+}

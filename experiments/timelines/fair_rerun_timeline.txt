@@ -1,0 +1,10 @@
+2026-12-16 18:39:26 start seed1 uga
+2026-12-16 21:59:05 end   seed1 uga
+2026-12-16 21:59:05 start seed1 ralis
+2026-12-17 11:19:32 start seed2 uga (parallel driver)
+2026-12-17 11:23:59 end   seed1 ralis
+2026-12-17 11:23:59 skip  seed2 uga (done)
+2026-12-17 11:23:59 start seed2 ralis
+2026-12-17 14:44:53 end   seed2 uga (parallel driver)
+2026-12-17 14:46:52 end   seed2 ralis
+2026-12-17 14:46:52 all four runs complete

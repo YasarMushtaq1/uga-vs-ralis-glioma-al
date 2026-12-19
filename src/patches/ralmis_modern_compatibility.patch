@@ -1,0 +1,405 @@
+diff --git a/data/brats18_2D.py b/data/brats18_2D.py
+index 4f2b354..c2e99e4 100644
+--- a/data/brats18_2D.py
++++ b/data/brats18_2D.py
+@@ -71,7 +71,7 @@ class BraTS18_2D(data.Dataset):
+         if self.joint_transform is not None:
+             img, mask = self.joint_transform(img, mask)
+ 
+-        if type(img) != torch.Tensor:
++        if not isinstance(img, torch.Tensor):
+             img = torch.from_numpy(img.copy())
+             mask = torch.from_numpy(mask.copy())
+         img = torch.squeeze(img) #removes dimensions of size 1  
+diff --git a/data/brats18_2D_al.py b/data/brats18_2D_al.py
+index 055ec29..0ffdf33 100644
+--- a/data/brats18_2D_al.py
++++ b/data/brats18_2D_al.py
+@@ -200,8 +200,12 @@ class BraTS18_2D_al(data.Dataset):
+             # Indexes reverted, because here width is the 2nd index.
+             r_x = int(region[1])
+             r_y = int(region[0])
+-            masked[r_x: r_x + region_size[1], r_y: r_y + region_size[0]] = mask[r_x: r_x + region_size[1],
+-                                                                           r_y: r_y + region_size[0]]
++            # ``mask`` retains its leading singleton channel dimension here.
++            # Index that dimension explicitly; the upstream two-index slice
++            # addresses the channel and height axes and therefore reveals no
++            # pixels whenever r_x > 0.
++            masked[:, r_x: r_x + region_size[1], r_y: r_y + region_size[0]] = \
++                mask[:, r_x: r_x + region_size[1], r_y: r_y + region_size[0]]
+         #print("masked after maskout: ", masked.min(), masked.max())
+         return masked
+ 
+@@ -232,7 +236,7 @@ class BraTS18_2D_al(data.Dataset):
+                 return len(self.list_regions)
+ 
+     def get_random_unlabeled_region_image(self, index):
+-        counter_i = int(np.random.choice(range(len(self.unlabeled_regions_x[index])), 1, replace=False))
++        counter_i = int(np.random.choice(range(len(self.unlabeled_regions_x[index])), 1, replace=False)[0])
+         counter_x = self.unlabeled_regions_x[index].pop(counter_i)
+         counter_y = self.unlabeled_regions_y[index].pop(counter_i)
+         return counter_x, counter_y
+diff --git a/models/model_utils.py b/models/model_utils.py
+index 7fec9f3..597bd1f 100644
+--- a/models/model_utils.py
++++ b/models/model_utils.py
+@@ -4,7 +4,6 @@ import math
+ import numpy as np
+ import os
+ import random
+-from numpy.lib.type_check import imag
+ from scipy.stats import entropy
+ 
+ import torch
+@@ -66,7 +65,7 @@ def create_models(dataset, al_algorithm, region_size):
+         else:
+             if 'brats18' in dataset:  
+                 #input_size = [(n_cl + 1) + 3 * 64, (n_cl + 1) + 3 * 64] #[197,197]
+-                input_size = [167, 167] #[125, 149] RuntimeError: running_mean should contain 167 elements not 197
++                input_size = [167, 167]
+                 print("input_size: ", input_size)
+             else:
+                 input_size = [(n_cl + 1) + 3 * 64, (n_cl + 1) + 3 * 64]  #here for ACDC [197, 197]
+@@ -637,7 +636,7 @@ def compute_state(args, net, region_candidates, candidate_set, train_set, num_gr
+             inputs, gts = Variable(inputs).cuda(), Variable(gts).cuda()
+             outputs, _ = net(inputs.unsqueeze(0)) #outputs = torch.Size([1, 4, 256, 256])
+             #print("outputs.shape: ", outputs.shape)
+-            pred_py = F.softmax(outputs).data # pred_py: torch.Size([1, 4, 256, 256])
++            pred_py = F.softmax(outputs, dim=1).data # pred_py: torch.Size([1, 4, 256, 256])
+             #print("pred_py.shape: ", pred_py.shape)
+             del (outputs)
+             pred_py = pred_py.max(1) #.max(1) takes the max over dimension 1 and returns two tensors (max value in each row of pred_py, column index where max value is found).
+@@ -828,7 +827,7 @@ def compute_state_dataset_agnostic(args, net, region_candidates, candidate_set,
+             inputs, gts, _, _, regions = candidate_set.get_subset_state(index) #inputs: torch.Size([3, 256, 256])
+             inputs, gts = Variable(inputs).cuda(), Variable(gts).cuda()
+             outputs, _ = net(inputs.unsqueeze(0)) #outputs = torch.Size([1, 4, 256, 256])
+-            pred_py = F.softmax(outputs).data # pred_py: torch.Size([1, 4, 256, 256])
++            pred_py = F.softmax(outputs, dim=1).data # pred_py: torch.Size([1, 4, 256, 256])
+             del (outputs)
+             pred_py = pred_py.max(1) #.max(1) takes the max over dimension 1 and returns two tensors (max value in each row of pred_py, column index where max value is found).
+             predictions_py = pred_py[1].squeeze_(1).cpu().type(torch.FloatTensor) #pred_py[1]=max values in each row; gives predictions for each pixel (torch.Size([1,256,256]))
+@@ -925,6 +924,7 @@ def select_action(args, policy_net, all_state, steps_done, test=False):
+                 q_val_ = torch.cat(q_val_) 
+                 index = 1
+                 action = q_val_.max(index)[1].view(-1).cpu()
++                ent = q_val_.gather(index, action.unsqueeze(1)).view(-1).cpu()
+                 del (q_val_)
+                 del (state)
+             state_subset.cpu()
+diff --git a/run.py b/run.py
+index a4c1409..916e1de 100644
+--- a/run.py
++++ b/run.py
+@@ -2,6 +2,9 @@ import os
+ import sys
+ import shutil
+ import random
++import csv
++import json
++import time
+ import numpy as np
+ from collections import namedtuple
+ 
+@@ -24,6 +27,147 @@ cudnn.benchmark = False
+ cudnn.deterministic = True
+ 
+ 
++def _atomic_torch_save(payload, path):
++    """Write a restart checkpoint without exposing a partial final file."""
++    tmp_path = path + '.tmp'
++    torch.save(payload, tmp_path)
++    os.replace(tmp_path, path)
++
++
++def _save_ralis_episode_checkpoint(path, next_episode, net, policy_net, target_net,
++                                   optimizer, optimizerP, scheduler, schedulerP,
++                                   memory, steps_done, best_val_episode, q_loss_path):
++    payload = {
++        'format_version': 1,
++        'checkpoint_scope': 'completed_episode_boundary',
++        'next_episode': next_episode,
++        'net': net.state_dict(),
++        'policy_net': policy_net.state_dict(),
++        'target_net': target_net.state_dict(),
++        'optimizer': optimizer.state_dict(),
++        'optimizerP': optimizerP.state_dict(),
++        'scheduler': scheduler.state_dict(),
++        'schedulerP': schedulerP.state_dict() if schedulerP is not None else None,
++        'memory': memory,
++        'steps_done': steps_done,
++        'best_val_episode': best_val_episode,
++        'python_rng_state': random.getstate(),
++        'numpy_rng_state': np.random.get_state(),
++        'torch_rng_state': torch.get_rng_state(),
++        'cuda_rng_state_all': torch.cuda.get_rng_state_all(),
++        'q_loss_size': os.path.getsize(q_loss_path) if os.path.isfile(q_loss_path) else 0,
++    }
++    _atomic_torch_save(payload, path)
++    print('Saved restart-safe episode checkpoint: {} (next episode {})'.format(
++        path, next_episode))
++
++
++def _restore_ralis_episode_checkpoint(path, net, policy_net, target_net,
++                                      optimizer, optimizerP, scheduler, schedulerP,
++                                      experiment_dir):
++    checkpoint = torch.load(path, map_location='cuda', weights_only=False)
++    if checkpoint.get('format_version') != 1:
++        raise RuntimeError('Unsupported RALIS restart checkpoint format')
++
++    net.load_state_dict(checkpoint['net'])
++    policy_net.load_state_dict(checkpoint['policy_net'])
++    target_net.load_state_dict(checkpoint['target_net'])
++    optimizer.load_state_dict(checkpoint['optimizer'])
++    optimizerP.load_state_dict(checkpoint['optimizerP'])
++    scheduler.load_state_dict(checkpoint['scheduler'])
++    if schedulerP is not None and checkpoint['schedulerP'] is not None:
++        schedulerP.load_state_dict(checkpoint['schedulerP'])
++
++    next_episode = checkpoint['next_episode']
++    # Artifacts at or after the committed boundary belong to an interrupted
++    # episode and are deterministically regenerated after restart.
++    for filename in os.listdir(experiment_dir):
++        if filename.startswith('ep') and filename.endswith('_log.txt'):
++            episode_text = filename[2:-8]
++        elif filename.startswith('labeled_set_') and filename.endswith('.txt'):
++            episode_text = filename[12:-4]
++        else:
++            continue
++        if episode_text.isdigit() and int(episode_text) >= next_episode:
++            os.unlink(os.path.join(experiment_dir, filename))
++
++    q_loss_path = os.path.join(experiment_dir, 'q_loss.txt')
++    if os.path.isfile(q_loss_path):
++        with open(q_loss_path, 'r+b') as q_loss_file:
++            q_loss_file.truncate(checkpoint['q_loss_size'])
++
++    # Restore RNG last so setup and cleanup cannot perturb the next episode.
++    random.setstate(checkpoint['python_rng_state'])
++    np.random.set_state(checkpoint['numpy_rng_state'])
++    torch.set_rng_state(checkpoint['torch_rng_state'].cpu())
++    torch.cuda.set_rng_state_all(checkpoint['cuda_rng_state_all'])
++    print('Restored restart-safe checkpoint; resuming at episode {}'.format(next_episode))
++    return (next_episode, checkpoint['memory'], checkpoint['steps_done'],
++            checkpoint['best_val_episode'])
++
++
++def _append_ralis_evaluation_record(args, interaction, labeled_before,
++                                    selected_regions, train_set, q_values,
++                                    validation_dice, class_dice, runtime_seconds):
++    """Append one auditable, repository-native frozen-policy interaction."""
++    output_path = os.path.join(args.ckpt_path, args.exp_name, 'learning_curve_raw.csv')
++    selected = [tuple(int(value) for value in region) for region in selected_regions]
++    if len(selected) != args.num_each_iter:
++        raise RuntimeError('Evaluation action did not contain exactly {} regions'.format(args.num_each_iter))
++    if len(set(selected)) != len(selected):
++        raise RuntimeError('Duplicate region within evaluation interaction {}'.format(interaction))
++
++    names = [os.path.basename(train_set.imgs[region[0]][2]) for region in selected]
++    patient_ids = [name.split('_slice')[0] for name in names]
++    slice_ids = [int(name.split('_slice')[1].split('.')[0].lstrip('_')) for name in names]
++    coordinates = [[region[1], region[2]] for region in selected]
++    q_values = torch.as_tensor(q_values, dtype=torch.float32).view(-1)
++
++    segmentation_loss = ''
++    log_path = os.path.join(args.ckpt_path, args.exp_name, 'log.txt')
++    if os.path.isfile(log_path):
++        with open(log_path, 'r') as log_file:
++            rows = [line.strip() for line in log_file if line.strip()]
++        if len(rows) > 1:
++            segmentation_loss = rows[-1].split('\t')[2]
++
++    fields = [
++        'interaction', 'labeled_regions_before', 'labeled_regions_after',
++        'selected_regions', 'patient_ids', 'slice_ids', 'region_coordinates',
++        'q_value_min', 'q_value_mean', 'q_value_max', 'validation_dice',
++        'validation_mIoU', 'class_0_dice', 'class_1_dice', 'class_2_dice',
++        'class_3_dice', 'segmentation_loss', 'runtime_seconds'
++    ]
++    row = {
++        'interaction': interaction,
++        'labeled_regions_before': labeled_before,
++        'labeled_regions_after': train_set.get_num_labeled_regions(),
++        'selected_regions': json.dumps(selected),
++        'patient_ids': json.dumps(patient_ids),
++        'slice_ids': json.dumps(slice_ids),
++        'region_coordinates': json.dumps(coordinates),
++        'q_value_min': float(q_values.min()),
++        'q_value_mean': float(q_values.mean()),
++        'q_value_max': float(q_values.max()),
++        'validation_dice': float(validation_dice),
++        'validation_mIoU': '',
++        'class_0_dice': float(class_dice[0]),
++        'class_1_dice': float(class_dice[1]),
++        'class_2_dice': float(class_dice[2]),
++        'class_3_dice': float(class_dice[3]),
++        'segmentation_loss': segmentation_loss,
++        'runtime_seconds': runtime_seconds,
++    }
++    write_header = not os.path.isfile(output_path)
++    with open(output_path, 'a', newline='') as output_file:
++        writer = csv.DictWriter(output_file, fieldnames=fields)
++        if write_header:
++            writer.writeheader()
++        writer.writerow(row)
++        output_file.flush()
++        os.fsync(output_file.fileno())
++
++
+ def main(args):
+     # Set seeds
+     torch.manual_seed(args.seed)
+@@ -134,8 +278,18 @@ def main(args):
+         TARGET_UPDATE = 5
+         target_net.load_state_dict(policy_net.state_dict())
+         target_net.eval()
++        start_episode = 0
++        experiment_dir = os.path.join(args.ckpt_path, args.exp_name)
++        restart_checkpoint_path = os.path.join(experiment_dir, 'ralis_episode_restart.pt')
++        if os.path.isfile(restart_checkpoint_path):
++            start_episode, memory, steps_done, best_val_episode = \
++                _restore_ralis_episode_checkpoint(
++                    restart_checkpoint_path, net, policy_net, target_net,
++                    optimizer, optimizerP, scheduler, schedulerP, experiment_dir)
++            net.train()
++            target_net.eval()
+         # Train the query network during several episodes with MDP transitions {(s_t, a_t, r_{t+1}, s_{t+1})}
+-        for n_ep in range(num_episodes):
++        for n_ep in range(start_episode, num_episodes):
+             ## [ --- Start of episode ---]  ##
+             print('---------------Current episode: ' + str(n_ep) + '/' + str(num_episodes))
+ 
+@@ -363,6 +517,15 @@ def main(args):
+                                         'policy_best_jaccard_val.pth'))
+                 policy_net.cuda()
+ 
++            # Commit only after a complete episode and creation of the fresh
++            # next-episode segmenter. A reboot can then replay at most the
++            # interrupted episode from an exact deterministic boundary.
++            _save_ralis_episode_checkpoint(
++                restart_checkpoint_path, n_ep + 1, net, policy_net, target_net,
++                optimizer, optimizerP, scheduler, schedulerP, memory,
++                steps_done, best_val_episode,
++                os.path.join(experiment_dir, 'q_loss.txt'))
++
+         ## [ --- End of episode iteration --- ] ##
+ 
+     #####################################################################
+@@ -430,12 +593,21 @@ def main(args):
+             budget_reached = True
+ 
+         while not budget_reached:
++            interaction_started = time.time()
++            selected_eval_regions = None
++            selected_eval_q = None
++            labeled_before = train_set.get_num_labeled_regions()
+             # Select and perform an action. The action is the index of the 'candidates' image to label
+             if get_training_stage(args) == '' or (get_training_stage(args) == 'trained' and sel_act) or (
+                     get_training_stage(args).split('-')[0] == 'computed' if get_training_stage(
+                         args) != None else True):
+                 action, steps_done, chosen_stats = select_action(args, policy_net, current_state,
+                                                                  0, test=True)
++                selected_eval_regions = [tuple(region) for region in
++                                         region_candidates[np.arange(len(action)), action]]
++                if any(tuple(region) in set(list_existing_images) for region in selected_eval_regions):
++                    raise RuntimeError('Evaluation selected an already-labeled region')
++                selected_eval_q = chosen_stats
+                 list_existing_images = add_labeled_images(args, list_existing_images=list_existing_images,
+                                                           region_candidates=region_candidates, train_set=train_set,
+                                                           action_list=action, budget=args.budget_labels, n_ep=0)
+@@ -444,7 +616,7 @@ def main(args):
+             # Train network for classification with selected images:
+             print('Train network with selected images...')
+             if get_training_stage(args) == 'added':
+-                tr_iu, vl_iu, _ = train_classif(args, 0, train_loader, net,
++                tr_iu, vl_iu, vl_iu_xclass = train_classif(args, 0, train_loader, net,
+                                                 criterion,
+                                                 optimizer,
+                                                 val_loader,
+@@ -480,6 +652,13 @@ def main(args):
+                     next_state = None
+                     budget_reached = True
+ 
++                if selected_eval_regions is not None:
++                    interaction = train_set.get_num_labeled_regions() // args.num_each_iter
++                    _append_ralis_evaluation_record(
++                        args, interaction, labeled_before, selected_eval_regions,
++                        train_set, selected_eval_q, vl_iu, vl_iu_xclass,
++                        time.time() - interaction_started)
++
+         if budget_reached:
+             if args.only_last_labeled:
+                 train_set.end_al = True
+@@ -595,4 +774,4 @@ if __name__ == '__main__':
+     print("torch.version.cuda", torch.version.cuda)
+     args = parser.get_arguments()
+     main(args)
+-    torch.cuda.empty_cache() 
+\ No newline at end of file
++    torch.cuda.empty_cache() 
+diff --git a/utils/joint_transforms_medical.py b/utils/joint_transforms_medical.py
+index d210379..1e989a6 100644
+--- a/utils/joint_transforms_medical.py
++++ b/utils/joint_transforms_medical.py
+@@ -25,7 +25,7 @@ class DoubleCropOrPad(object):
+         crop = ResizeWithPadOrCrop(spatial_size=self.input_size[0])
+         img = crop(img)
+         mask= crop(mask)
+-        if type(img) != torch.Tensor:
++        if not isinstance(img, torch.Tensor):
+             img = torch.from_numpy(img.copy())
+             mask = torch.from_numpy(mask.copy())
+         return img, mask
+@@ -45,7 +45,7 @@ class DoubleRandomRotate(object):
+             rotate = RandRotate(range_x=(-15*np.pi/180, 15*np.pi/180), prob=1)
+             img = rotate(img)
+             mask = rotate(mask)
+-            if type(img) != torch.Tensor:
++            if not isinstance(img, torch.Tensor):
+                 img = torch.from_numpy(img.copy())
+                 mask = torch.from_numpy(mask.copy())
+         if len(img.shape) == 3:
+@@ -70,7 +70,7 @@ class DoubleRandomScale(object):
+             scale = RandAffine(scale_range=(-0.1, 0.1), prob=1)
+             img = scale(img)
+             mask = scale(mask)
+-            if type(img) != torch.Tensor:
++            if not isinstance(img, torch.Tensor):
+                 img = torch.from_numpy(img.copy())
+                 mask = torch.from_numpy(mask.copy())
+         if len(img.shape) == 3:
+@@ -88,7 +88,7 @@ class DoubleHorizontalFlip(object):
+         if p < self.p:
+             img = np.fliplr(img)
+             mask = np.fliplr(mask)
+-            if type(img) != torch.Tensor:
++            if not isinstance(img, torch.Tensor):
+                 img = torch.from_numpy(img.copy())
+                 mask = torch.from_numpy(mask.copy())
+         return img, mask
+@@ -108,7 +108,7 @@ class DoubleRand2DElastic(object):
+             elas = Rand2DElastic(prob=1.0,spacing=(self.input_size[0]/2, self.input_size[1]/2),magnitude_range=(0, 7),padding_mode="zeros")
+             img = elas(img)
+             mask = elas(mask)
+-            if type(img) != torch.Tensor:
++            if not isinstance(img, torch.Tensor):
+                 img = torch.from_numpy(img.copy())
+                 mask = torch.from_numpy(mask.copy())
+         if len(img.shape) == 3:
+@@ -130,7 +130,7 @@ class ContrastBrightnessAdjustment(object):
+             mean_img = torch.mean(img)
+             img_contrast = (img-mean_img) * c + mean_img
+             img = img_contrast + b
+-            if type(img) != torch.Tensor:
++            if not isinstance(img, torch.Tensor):
+                 img = torch.from_numpy(img.copy())
+                 mask = torch.from_numpy(mask.copy())
+         return img, mask
+@@ -147,7 +147,7 @@ class DoubleScale(object):
+         resize = Resize(self.scale_size)
+         img = resize(img)
+         mask = resize(mask)
+-        if type(img) != torch.Tensor:
++        if not isinstance(img, torch.Tensor):
+             img = torch.from_numpy(img.copy())
+             mask = torch.from_numpy(mask.copy())
+         if len(img.shape) == 3:

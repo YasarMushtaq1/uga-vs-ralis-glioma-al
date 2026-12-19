@@ -1,0 +1,40 @@
+{
+  "status": "complete",
+  "interactions": 556,
+  "regions_per_interaction": 64,
+  "acquired_regions": 35584,
+  "duplicate_acquisitions": 0,
+  "final_acquisition_validation_dice": 0.6925841640901558,
+  "best_acquisition_validation_dice": 0.7819598200728659,
+  "best_acquisition_interaction": 489,
+  "final_test": {
+    "validation_loss": 0.032763,
+    "accuracy": 0.990804,
+    "overall_dice": 0.755195,
+    "background_dice": 0.996719,
+    "class_1_dice": 0.587141,
+    "class_2_dice": 0.680347,
+    "class_3_dice": 0.756574,
+    "selection_rule": "native final_test() reloads best_jaccard_val.pth selected by validation",
+    "test_runs": 1
+  },
+  "runtime_seconds_from_gpu_monitor": 87817.0,
+  "peak_vram_mib": 1997,
+  "policy_sha256_before_and_after": "962f7d3abc29777f93e4281959cfe5a69207c4beaef8a43814bb1e81a5af7911",
+  "policy_frozen": true,
+  "dqn_updates": 0,
+  "acquisition_roles": {
+    "d_v": 35584
+  },
+  "manifest_sha256": "4618591f06e5a99a07bd5308a1e80f4d81eb308b67c563eb2f5750aec9c7fd5d",
+  "matched_budget_1536": {
+    "uga_validation_dice": 0.5089271192858633,
+    "ralis_validation_dice": 0.376180687540367,
+    "absolute_delta": -0.13274643174549633,
+    "relative_delta_percent": -26.083583820757827,
+    "uga_aulc": 0.5487878712373723,
+    "ralis_aulc": 0.3658576354376073,
+    "aulc_delta": -0.18293023579976497,
+    "winner": "UGA"
+  }
+}

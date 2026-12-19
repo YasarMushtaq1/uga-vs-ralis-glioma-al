@@ -1,0 +1,5 @@
+{
+  "segmentation_50_epochs_and_dr_validation_seconds": 17.954149391007377,
+  "dqn_update_seconds": 0.07091310800751671,
+  "peak_vram_mb": 1018.4423828125
+}
